@@ -1,0 +1,242 @@
+package com.grove.plantcare
+
+import android.Manifest
+import android.content.Intent
+import android.os.Build
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Today
+import androidx.compose.material.icons.outlined.Yard
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.grove.plantcare.data.alerts.ApiLimitAlert
+import com.grove.plantcare.data.prefs.AppSettings
+import com.grove.plantcare.notify.GroveNotifications
+import com.grove.plantcare.ui.GroveViewModelFactory
+import com.grove.plantcare.ui.add.AddPlantScreen
+import com.grove.plantcare.ui.add.AddPlantViewModel
+import com.grove.plantcare.ui.detail.PlantDetailScreen
+import com.grove.plantcare.ui.detail.PlantDetailViewModel
+import com.grove.plantcare.ui.plants.PlantsScreen
+import com.grove.plantcare.ui.plants.PlantsViewModel
+import com.grove.plantcare.ui.settings.SettingsScreen
+import com.grove.plantcare.ui.settings.SettingsViewModel
+import com.grove.plantcare.ui.theme.GroveTheme
+import com.grove.plantcare.ui.today.TodayScreen
+import com.grove.plantcare.ui.today.TodayViewModel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        val app = application as GroveApp
+        handleWaterIntent(intent)
+        setContent {
+            val settings by app.container.settingsStore.settings.collectAsStateWithLifecycle(AppSettings())
+            GroveTheme(themeMode = settings.themeMode) {
+                GroveRoot(app = app, openToday = intent.getBooleanExtra(GroveNotifications.EXTRA_OPEN_TODAY, false))
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleWaterIntent(intent)
+    }
+
+    private fun handleWaterIntent(intent: Intent?) {
+        val plantId = intent?.getLongExtra(GroveNotifications.EXTRA_WATER_PLANT_ID, -1L) ?: -1L
+        if (plantId > 0L) {
+            val app = application as GroveApp
+            CoroutineScope(Dispatchers.IO).launch {
+                app.container.plantRepository.markWatered(plantId, source = "deeplink")
+            }
+        }
+    }
+}
+
+@Composable
+private fun GroveRoot(app: GroveApp, openToday: Boolean) {
+    val navController = rememberNavController()
+    val factory = GroveViewModelFactory(app.container)
+    val backStack by navController.currentBackStackEntryAsState()
+    val route = backStack?.destination?.route.orEmpty()
+    val showChrome = route in setOf("today", "plants", "settings")
+
+    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    val alert by app.container.alerts.alert.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+
+    LaunchedEffect(Unit) {
+        if (Build.VERSION.SDK_INT >= 33) {
+            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        if (openToday) {
+            navController.navigate("today")
+        }
+    }
+
+    Scaffold(
+        floatingActionButton = {
+            if (showChrome && route != "settings") {
+                FloatingActionButton(onClick = { navController.navigate("add") }) {
+                    Icon(Icons.Outlined.Add, contentDescription = "Add plant")
+                }
+            }
+        },
+        bottomBar = {
+            if (showChrome) {
+                NavigationBar {
+                    NavigationBarItem(
+                        selected = route == "today",
+                        onClick = {
+                            navController.navigate("today") {
+                                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        icon = { Icon(Icons.Outlined.Today, contentDescription = null) },
+                        label = { Text("Today") },
+                    )
+                    NavigationBarItem(
+                        selected = route == "plants",
+                        onClick = {
+                            navController.navigate("plants") {
+                                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        icon = { Icon(Icons.Outlined.Yard, contentDescription = null) },
+                        label = { Text("My Plants") },
+                    )
+                    NavigationBarItem(
+                        selected = route == "settings",
+                        onClick = {
+                            navController.navigate("settings") {
+                                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        icon = { Icon(Icons.Outlined.Settings, contentDescription = null) },
+                        label = { Text("Settings") },
+                    )
+                }
+            }
+        },
+    ) { padding ->
+        NavHost(
+            navController = navController,
+            startDestination = "today",
+            modifier = Modifier.padding(padding),
+        ) {
+            composable("today") {
+                val vm: TodayViewModel = viewModel(factory = factory)
+                TodayScreen(vm, onOpenPlant = { navController.navigate("plant/$it") })
+            }
+            composable("plants") {
+                val vm: PlantsViewModel = viewModel(factory = factory)
+                PlantsScreen(
+                    viewModel = vm,
+                    onOpenPlant = { navController.navigate("plant/$it") },
+                    onExportShowcase = {
+                        scope.launch(Dispatchers.IO) {
+                            val plants = app.container.plantRepository.getAllPlants()
+                            val photos = app.container.database.plantDao().getAllPhotos()
+                            app.container.showcasePdfExporter.exportAndShare(plants, photos)
+                        }
+                    },
+                )
+            }
+            composable("settings") {
+                val vm: SettingsViewModel = viewModel(factory = factory)
+                SettingsScreen(vm)
+            }
+            composable("add") {
+                val vm: AddPlantViewModel = viewModel(factory = factory)
+                AddPlantScreen(
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() },
+                    onOpenSettings = { navController.navigate("settings") },
+                    onSaved = { id ->
+                        navController.navigate("plant/$id") {
+                            popUpTo("today")
+                        }
+                    },
+                )
+            }
+            composable(
+                route = "plant/{id}",
+                arguments = listOf(navArgument("id") { type = NavType.LongType }),
+            ) { entry ->
+                val id = entry.arguments?.getLong("id") ?: return@composable
+                val vm: PlantDetailViewModel = viewModel(
+                    factory = GroveViewModelFactory(app.container, plantId = id),
+                    key = "plant-$id",
+                )
+                PlantDetailScreen(vm, onBack = { navController.popBackStack() })
+            }
+        }
+    }
+
+    alert?.let { current ->
+        val title: String
+        val body: String
+        when (current) {
+            is ApiLimitAlert.PlantNetRemaining -> {
+                title = "Pl@ntNet daily limit"
+                body = "You have ${current.remaining} Pl@ntNet identification${if (current.remaining == 1) "" else "s"} remaining today."
+            }
+            ApiLimitAlert.PlantNetQuotaExceeded -> {
+                title = "Pl@ntNet daily limit reached"
+                body = "Today's Pl@ntNet identification limit was reached. You can still enter the species manually."
+            }
+            ApiLimitAlert.WeatherRateLimited -> {
+                title = "Weather API limit"
+                body = "The weather or geocoding service hit a rate limit. Grove will keep using the last saved forecast when available."
+            }
+        }
+        AlertDialog(
+            onDismissRequest = { app.container.alerts.dismiss() },
+            title = { Text(title) },
+            text = { Text(body) },
+            confirmButton = {
+                TextButton(onClick = { app.container.alerts.dismiss() }) { Text("OK") }
+            },
+        )
+    }
+}

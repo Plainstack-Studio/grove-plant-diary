@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Grove - Plant Diary</string>
+    <string name="channel_morning">Morning checklist</string>
+    <string name="channel_morning_desc">Daily watering, repotting, and cold-weather checklist</string>
+    <string name="channel_cold">Cold-weather alerts</string>
+    <string name="channel_cold_desc">Evening warnings when tender plants need to come inside</string>
+</resources>
