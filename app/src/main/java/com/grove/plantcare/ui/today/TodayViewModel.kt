@@ -71,6 +71,13 @@ class TodayViewModel(private val container: AppContainer) : ViewModel() {
         }
     }
 
+    fun snoozeWatering(plantId: Long) {
+        viewModelScope.launch {
+            container.plantRepository.snoozeWatering(plantId)
+            refresh(showSpinner = false)
+        }
+    }
+
     fun markRepotted(plantId: Long) {
         viewModelScope.launch {
             container.plantRepository.markRepotted(plantId)

@@ -7,7 +7,7 @@ import androidx.room.RoomDatabase
 
 @Database(
     entities = [PlantEntity::class, WateringEventEntity::class, PlantPhotoEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false,
 )
 abstract class GroveDatabase : RoomDatabase() {
@@ -16,7 +16,7 @@ abstract class GroveDatabase : RoomDatabase() {
     companion object {
         fun create(context: Context): GroveDatabase =
             Room.databaseBuilder(context, GroveDatabase::class.java, "grove.db")
-                .fallbackToDestructiveMigration()
+                .addMigrations(GroveMigrations.MIGRATION_1_2)
                 .build()
     }
 }

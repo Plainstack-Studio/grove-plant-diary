@@ -28,10 +28,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import java.io.File
 
 @Composable
@@ -79,13 +81,39 @@ fun AddChip(label: String, onClick: () -> Unit) {
 }
 
 @Composable
-fun PlantAvatar(path: String?, modifier: Modifier = Modifier) {
+fun plantPhotoRequest(path: String, revision: Long = 0L): ImageRequest {
+    val file = File(path)
+    val cacheKey = "$path:${file.lastModified()}:$revision"
+    return ImageRequest.Builder(LocalContext.current)
+        .data(file)
+        .memoryCacheKey(cacheKey)
+        .diskCacheKey(cacheKey)
+        .crossfade(true)
+        .build()
+}
+
+@Composable
+fun PlantPhoto(
+    path: String,
+    modifier: Modifier = Modifier,
+    contentScale: ContentScale = ContentScale.Crop,
+    revision: Long = 0L,
+) {
+    AsyncImage(
+        model = plantPhotoRequest(path, revision),
+        contentDescription = null,
+        contentScale = contentScale,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun PlantAvatar(path: String?, modifier: Modifier = Modifier, revision: Long = 0L) {
     val shape = RoundedCornerShape(18.dp)
     if (!path.isNullOrBlank() && File(path).exists()) {
-        AsyncImage(
-            model = File(path),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
+        PlantPhoto(
+            path = path,
+            revision = revision,
             modifier = modifier
                 .size(64.dp)
                 .clip(shape),
@@ -130,11 +158,11 @@ fun PlantTitleBlock(
             }
         } else {
             Text(
-                commonName.ifBlank { scientificName },
+                commonName.ifBlank { scientificName.ifBlank { "Unknown" } },
                 style = MaterialTheme.typography.headlineSmall,
             )
             Text(
-                scientificName,
+                scientificName.ifBlank { "Species not identified yet" },
                 style = MaterialTheme.typography.bodyMedium,
                 fontStyle = FontStyle.Italic,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

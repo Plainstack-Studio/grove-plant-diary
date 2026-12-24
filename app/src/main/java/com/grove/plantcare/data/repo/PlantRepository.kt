@@ -7,7 +7,10 @@ import com.grove.plantcare.data.local.WateringEventEntity
 import com.grove.plantcare.data.media.ImageStore
 import com.grove.plantcare.domain.care.CareGuide
 import com.grove.plantcare.domain.model.DisplayName
+import com.grove.plantcare.domain.model.UnknownPlant
+import com.grove.plantcare.domain.profile.PlantPlacement
 import com.grove.plantcare.domain.profile.PlantStatus
+import com.grove.plantcare.domain.schedule.PlacementWatering
 import com.grove.plantcare.domain.schedule.RepottingSchedule
 import com.grove.plantcare.domain.schedule.WateringSchedule
 import kotlinx.coroutines.flow.Flow
@@ -32,15 +35,23 @@ class PlantRepository(
         commonName: String,
         coverPhotoPath: String?,
         guide: CareGuide,
+        placement: PlantPlacement = PlantPlacement.OUTDOOR,
         today: LocalDate = LocalDate.now(),
     ): Long {
         val now = System.currentTimeMillis()
         val added = today.toEpochDay()
+        val unknown = UnknownPlant.isUnknown(scientificName, commonName)
+        val storedScientific = if (unknown) UnknownPlant.SCIENTIFIC_NAME else scientificName.trim()
+        val storedCommon = if (unknown) {
+            UnknownPlant.COMMON_NAME
+        } else {
+            commonName.trim().ifBlank { scientificName.trim() }
+        }
         val interval = WateringSchedule.sanitizedIntervalDays(guide.wateringIntervalDays)
         val plant = PlantEntity(
             nickname = nickname?.trim()?.ifBlank { null },
-            scientificName = scientificName.trim(),
-            commonName = commonName.trim().ifBlank { scientificName.trim() },
+            scientificName = storedScientific,
+            commonName = storedCommon,
             coverPhotoPath = coverPhotoPath,
             sunlight = guide.sunlight,
             wateringIntervalDays = interval,
@@ -53,6 +64,7 @@ class PlantRepository(
             addedEpochDay = added,
             createdAtMillis = now,
             updatedAtMillis = now,
+            placement = placement.name,
         )
         val id = dao.insertPlant(plant)
         if (!coverPhotoPath.isNullOrBlank()) {
@@ -131,6 +143,78 @@ class PlantRepository(
                 updatedAtMillis = System.currentTimeMillis(),
             ),
         )
+    }
+
+    suspend fun updatePlacement(plantId: Long, placement: PlantPlacement) {
+        val plant = dao.getPlant(plantId) ?: return
+        val current = PlantPlacement.fromStorage(plant.placement)
+        if (current == placement) return
+        val interval = PlacementWatering.rewriteOnPlacementChange(
+            currentIntervalDays = plant.wateringIntervalDays,
+            from = current,
+            to = placement,
+        )
+        val next = WateringSchedule.nextDueEpochDay(
+            lastWateredEpochDay = plant.lastWateredEpochDay,
+            intervalDays = interval,
+            addedEpochDay = plant.addedEpochDay,
+        )
+        dao.updatePlant(
+            plant.copy(
+                placement = placement.name,
+                wateringIntervalDays = interval,
+                nextWateringEpochDay = next,
+                updatedAtMillis = System.currentTimeMillis(),
+            ),
+        )
+    }
+
+    suspend fun identifyPlant(
+        plantId: Long,
+        scientificName: String,
+        commonName: String,
+        guide: CareGuide,
+    ) {
+        val plant = dao.getPlant(plantId) ?: return
+        val placement = PlantPlacement.fromStorage(plant.placement)
+        val interval = PlacementWatering.intervalForPlacement(guide.wateringIntervalDays, placement)
+        val next = WateringSchedule.nextDueEpochDay(
+            lastWateredEpochDay = plant.lastWateredEpochDay,
+            intervalDays = interval,
+            addedEpochDay = plant.addedEpochDay,
+        )
+        dao.updatePlant(
+            plant.copy(
+                scientificName = scientificName.trim(),
+                commonName = commonName.trim().ifBlank { scientificName.trim() },
+                sunlight = guide.sunlight,
+                wateringIntervalDays = interval,
+                fertilizerSchedule = guide.fertilizerSchedule,
+                minSafeTempF = guide.minSafeTempF,
+                minHardyZone = guide.minHardyZone,
+                careNotes = guide.careNotes,
+                nextWateringEpochDay = next,
+                updatedAtMillis = System.currentTimeMillis(),
+            ),
+        )
+    }
+
+    suspend fun snoozeWatering(plantId: Long, today: LocalDate = LocalDate.now()) {
+        val plant = dao.getPlant(plantId) ?: return
+        if (!PlantStatus.fromStorage(plant.status).isActive) return
+        dao.updatePlant(
+            plant.copy(
+                nextWateringEpochDay = WateringSchedule.snoozeUntilTomorrow(
+                    nextDueEpochDay = plant.nextWateringEpochDay,
+                    todayEpochDay = today.toEpochDay(),
+                ),
+                updatedAtMillis = System.currentTimeMillis(),
+            ),
+        )
+    }
+
+    suspend fun rotatePhoto(path: String) {
+        imageStore.rotateClockwise90(path)
     }
 
     suspend fun markWatered(plantId: Long, source: String = "manual", today: LocalDate = LocalDate.now()) {

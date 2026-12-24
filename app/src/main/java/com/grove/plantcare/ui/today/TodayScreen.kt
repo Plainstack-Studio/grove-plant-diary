@@ -128,8 +128,14 @@ fun TodayScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        Button(onClick = { viewModel.markWatered(item.plantId) }) {
-                            Text("Watered")
+                        Column(horizontalAlignment = Alignment.End) {
+                            Button(onClick = { viewModel.markWatered(item.plantId) }) {
+                                Text("Watered")
+                            }
+                            Spacer(Modifier.height(6.dp))
+                            OutlinedButton(onClick = { viewModel.snoozeWatering(item.plantId) }) {
+                                Text("Snooze 1 day")
+                            }
                         }
                     }
                 }

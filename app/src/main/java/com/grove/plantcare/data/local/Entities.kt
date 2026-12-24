@@ -30,6 +30,7 @@ data class PlantEntity(
     val notes: String = "",
     val createdAtMillis: Long,
     val updatedAtMillis: Long,
+    val placement: String = "OUTDOOR",
 )
 
 @Entity(

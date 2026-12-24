@@ -47,16 +47,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil.compose.AsyncImage
+import com.grove.plantcare.domain.model.UnknownPlant
+import com.grove.plantcare.domain.profile.PlantPlacement
 import com.grove.plantcare.domain.profile.PlantStatus
 import com.grove.plantcare.domain.schedule.RepottingSchedule
 import com.grove.plantcare.ui.components.AddChip
 import com.grove.plantcare.ui.components.GroveCard
+import com.grove.plantcare.ui.components.PlantPhoto
 import com.grove.plantcare.ui.components.PlantTitleBlock
 import com.grove.plantcare.ui.components.SectionLabel
 import com.grove.plantcare.ui.formatEpochDay
@@ -72,6 +73,7 @@ import java.time.format.DateTimeFormatter
 fun PlantDetailScreen(
     viewModel: PlantDetailViewModel,
     onBack: () -> Unit,
+    onIdentify: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val plant = state.plant
@@ -134,15 +136,16 @@ fun PlantDetailScreen(
         ) {
             item {
                 plant.coverPhotoPath?.takeIf { File(it).exists() }?.let { path ->
-                    AsyncImage(
-                        model = File(path),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
+                    PlantPhoto(
+                        path = path,
+                        revision = state.photoRevision,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(220.dp)
                             .clip(RoundedCornerShape(24.dp)),
                     )
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedButton(onClick = { viewModel.rotatePhoto(path) }) { Text("Rotate 90°") }
                     Spacer(Modifier.height(16.dp))
                 }
                 PlantTitleBlock(
@@ -153,6 +156,39 @@ fun PlantDetailScreen(
                 )
                 if (!plant.nickname.isNullOrBlank()) {
                     TextButton(onClick = { nicknameDialog = true }) { Text("Edit nickname") }
+                }
+                if (UnknownPlant.isUnknown(plant.scientificName, plant.commonName)) {
+                    Spacer(Modifier.height(8.dp))
+                    GroveCard {
+                        Text("Unknown plant", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            "This plant is saved without a species. Identify it with Pl@ntNet or enter the name yourself.",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Button(onClick = onIdentify) { Text("Identify this plant") }
+                    }
+                }
+            }
+
+            item {
+                GroveCard {
+                    SectionLabel("Placement")
+                    Text(
+                        "Switching Indoor or Outdoor rewrites the watering interval. You can still edit watering afterwards.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    val placement = PlantPlacement.fromStorage(plant.placement)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        PlantPlacement.entries.forEach { option ->
+                            FilterChip(
+                                selected = placement == option,
+                                onClick = { viewModel.setPlacement(option) },
+                                label = { Text(option.label) },
+                            )
+                        }
+                    }
                 }
             }
 
@@ -248,10 +284,9 @@ fun PlantDetailScreen(
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             items(state.photos, key = { it.id }) { photo ->
                                 Column {
-                                    AsyncImage(
-                                        model = File(photo.filePath),
-                                        contentDescription = null,
-                                        contentScale = ContentScale.Crop,
+                                    PlantPhoto(
+                                        path = photo.filePath,
+                                        revision = state.photoRevision,
                                         modifier = Modifier
                                             .size(108.dp)
                                             .clip(RoundedCornerShape(16.dp)),
@@ -260,6 +295,9 @@ fun PlantDetailScreen(
                                         .atZone(ZoneId.systemDefault())
                                         .toLocalDate()
                                     Text(date.format(DateTimeFormatter.ofPattern("MMM d")), style = MaterialTheme.typography.bodyMedium)
+                                    TextButton(onClick = { viewModel.rotatePhoto(photo.filePath) }) {
+                                        Text("Rotate")
+                                    }
                                 }
                             }
                         }

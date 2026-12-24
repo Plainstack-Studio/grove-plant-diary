@@ -29,6 +29,13 @@ object WateringSchedule {
     fun nextDueAfterWatering(wateredEpochDay: Long, intervalDays: Int): Long =
         wateredEpochDay + sanitizedIntervalDays(intervalDays)
 
+    /**
+     * Snooze a due or overdue plant until tomorrow without recording a watering.
+     * Using today as the floor keeps a multi-day overdue plant off today's list.
+     */
+    fun snoozeUntilTomorrow(nextDueEpochDay: Long, todayEpochDay: Long): Long =
+        maxOf(nextDueEpochDay, todayEpochDay) + 1
+
     fun isActiveForReminders(status: String): Boolean =
         status.equals("ACTIVE", ignoreCase = true)
 }

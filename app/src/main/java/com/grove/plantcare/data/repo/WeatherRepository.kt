@@ -13,6 +13,7 @@ import com.grove.plantcare.domain.cold.ColdWeatherEvaluator
 import com.grove.plantcare.domain.cold.UsdaZone
 import com.grove.plantcare.domain.limits.ApiLimitPolicy
 import com.grove.plantcare.domain.model.DisplayName
+import com.grove.plantcare.domain.profile.PlantPlacement
 import com.grove.plantcare.domain.profile.PlantStatus
 import com.grove.plantcare.domain.weather.ForecastQuery
 import kotlinx.coroutines.flow.first
@@ -90,6 +91,7 @@ class WeatherRepository(
                 minSafeTempF = plant.minSafeTempF,
                 minHardyZone = UsdaZone.parseOrNull(plant.minHardyZone),
                 active = PlantStatus.fromStorage(plant.status).isActive,
+                indoor = PlantPlacement.fromStorage(plant.placement).isIndoor,
             )
         }
         return ColdWeatherEvaluator.evaluate(

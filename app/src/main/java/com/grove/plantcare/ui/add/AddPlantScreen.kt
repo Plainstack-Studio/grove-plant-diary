@@ -22,6 +22,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -43,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.grove.plantcare.domain.care.CareGuide
+import com.grove.plantcare.domain.profile.PlantPlacement
 import com.grove.plantcare.ui.components.GroveCard
 import com.grove.plantcare.ui.components.PlantAvatar
 import java.io.File
@@ -114,7 +116,7 @@ fun AddPlantScreen(
             when (state.step) {
                 AddStep.CHOICE -> {
                     item {
-                        Text("Identify from a photo, or enter the species yourself.", style = MaterialTheme.typography.bodyLarge)
+                        Text("Identify from a photo, enter the species yourself, or save an unknown plant.", style = MaterialTheme.typography.bodyLarge)
                     }
                     item {
                         GroveCard(onClick = viewModel::startPhoto) {
@@ -126,6 +128,12 @@ fun AddPlantScreen(
                         GroveCard(onClick = viewModel::startManual) {
                             Text("Enter species manually", style = MaterialTheme.typography.titleLarge)
                             Text("Autocomplete works offline with a built-in plant catalog.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    item {
+                        GroveCard(onClick = viewModel::startUnknown) {
+                            Text("Save as unknown", style = MaterialTheme.typography.titleLarge)
+                            Text("Keep a photo and/or nickname with default care. Identify the species later.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -152,13 +160,20 @@ fun AddPlantScreen(
                         }
                     }
                     item {
-                        OutlinedButton(onClick = viewModel::startManual) { Text("Skip photo lookup") }
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedButton(onClick = viewModel::startManual) { Text("Skip photo lookup") }
+                            OutlinedButton(onClick = viewModel::startUnknown) { Text("Save as unknown") }
+                        }
                     }
                 }
 
                 AddStep.MATCHES -> {
                     item {
-                        state.photoPath?.let { PlantAvatar(it) }
+                        state.photoPath?.let { path ->
+                            PlantAvatar(path, revision = state.photoRevision)
+                            Spacer(Modifier.height(8.dp))
+                            OutlinedButton(onClick = viewModel::rotatePhoto) { Text("Rotate 90°") }
+                        }
                         if (state.missingApiKey) {
                             GroveCard {
                                 Text("Add a Pl@ntNet API key to identify photos.", style = MaterialTheme.typography.titleMedium)
@@ -192,6 +207,11 @@ fun AddPlantScreen(
                             Text("None of these — enter manually")
                         }
                     }
+                    item {
+                        OutlinedButton(onClick = viewModel::startUnknown, modifier = Modifier.fillMaxWidth()) {
+                            Text("Save as unknown plant")
+                        }
+                    }
                 }
 
                 AddStep.MANUAL -> {
@@ -215,13 +235,39 @@ fun AddPlantScreen(
                             Text("Use this name")
                         }
                     }
+                    item {
+                        OutlinedButton(onClick = viewModel::startUnknown, modifier = Modifier.fillMaxWidth()) {
+                            Text("Save as unknown plant")
+                        }
+                    }
                 }
 
                 AddStep.CONFIRM -> {
                     item {
-                        state.photoPath?.let { PlantAvatar(it) }
-                        Text(state.scientificName, style = MaterialTheme.typography.headlineSmall, fontStyle = FontStyle.Italic)
-                        Text(state.commonName)
+                        state.photoPath?.let { path ->
+                            PlantAvatar(path, revision = state.photoRevision)
+                            Spacer(Modifier.height(8.dp))
+                            OutlinedButton(onClick = viewModel::rotatePhoto) { Text("Rotate 90°") }
+                            Spacer(Modifier.height(8.dp))
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedButton(onClick = ::launchCamera) { Text("Camera") }
+                            OutlinedButton(
+                                onClick = {
+                                    galleryLauncher.launch(
+                                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+                                    )
+                                },
+                            ) { Text("Gallery") }
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        if (state.unknown) {
+                            Text("Unknown", style = MaterialTheme.typography.headlineSmall)
+                            Text("Species not identified yet", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        } else {
+                            Text(state.scientificName, style = MaterialTheme.typography.headlineSmall, fontStyle = FontStyle.Italic)
+                            Text(state.commonName)
+                        }
                         Spacer(Modifier.height(8.dp))
                         OutlinedTextField(
                             value = state.nickname,
@@ -229,6 +275,22 @@ fun AddPlantScreen(
                             modifier = Modifier.fillMaxWidth(),
                             label = { Text("Nickname (optional)") },
                         )
+                        Spacer(Modifier.height(8.dp))
+                        Text("Placement", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            "Indoor plants get a longer watering interval. You can edit it after saving.",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            PlantPlacement.entries.forEach { placement ->
+                                FilterChip(
+                                    selected = state.placement == placement,
+                                    onClick = { viewModel.setPlacement(placement) },
+                                    label = { Text(placement.label) },
+                                )
+                            }
+                        }
                     }
                     item {
                         CareEditor(guide = state.guide, onChange = viewModel::updateGuide)
