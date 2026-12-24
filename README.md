@@ -1,6 +1,6 @@
 # Grove - Plant Diary
 
-Grove - Plant Diary is a native Android app for outdoor and patio plants. It identifies species, stores a local care guide, and reminds you when to water, repot, or bring tender plants inside on cold nights.
+Grove - Plant Diary is a native Android app for indoor, outdoor, and patio plants. It identifies species, stores a local care guide, and reminds you when to water, repot, or bring tender outdoor plants inside on cold nights.
 
 Everything after the initial identification or weather lookup stays on the device. There are no accounts, no cloud sync, and no humidity tracking.
 
@@ -20,6 +20,8 @@ Android 8.0 (API 26) or newer is required.
 
 On Android 13+, allow notifications when prompted so the morning checklist and cold alerts can appear.
 
+Current app version: **1.1.0** (`versionCode` 3).
+
 ## Release signing
 
 Public builds work without a keystore. If you have a release key, point Gradle at it with either:
@@ -38,7 +40,7 @@ Photo identification uses the Pl@ntNet API. The app never ships with a fake key.
 3. Open **Settings**.
 4. Paste the key into **Pl@ntNet API key** and tap **Save API key**.
 
-If no key is saved yet, the photo flow explains this and lets you enter the species manually instead. When the daily Pl@ntNet quota is low or exhausted, the app shows an in-app warning and keeps the manual fallback available.
+If no key is saved yet, the photo flow explains this and lets you enter the species manually or save the plant as Unknown. When the daily Pl@ntNet quota is low or exhausted, the app shows an in-app warning and keeps the manual and Unknown fallbacks available.
 
 ## Location and growing zone
 
@@ -50,22 +52,36 @@ In **Settings** you can:
 - Edit the location name, latitude, and longitude by hand
 - Choose a USDA zone from 3a through 13b
 
-Until both a location and a zone are saved, Grove skips cold-weather lookups and does not use a built-in city or coordinates. After they are saved, overnight lows are fetched for those coordinates and compared with each active plant's minimum safe temperature and the selected zone.
+Until both a location and a zone are saved, Grove skips cold-weather lookups and does not use a built-in city or coordinates. After they are saved, overnight lows are fetched for those coordinates and compared with each active **outdoor** plant's minimum safe temperature and the selected zone. Indoor-tagged plants are left out of overnight freeze alerts.
 
 ## Features
 
 - Identify a plant from the camera or gallery, then confirm a match
 - Fall back to manual entry with iNaturalist autocomplete and a built-in offline plant catalog
+- Save a plant as **Unknown** with a photo and/or nickname and default care, then identify it later from the plant detail screen
+- Tag each plant **Indoor** or **Outdoor**; existing plants default to Outdoor
+- Recalculate watering when the Indoor/Outdoor tag is chosen or flipped, while still allowing a manual interval edit afterwards
 - Store sunlight, watering interval, fertilizer schedule, and cold tolerance in Room
 - Keep optional nicknames, notes, watering history, photo timelines, and given-away/lost status
-- Show a morning watering checklist and optional repotting reminders
-- Warn when overnight lows threaten cold-sensitive plants
+- Honor JPEG EXIF orientation when photos are saved, and rotate any stored photo 90 degrees in place
+- Show a morning watering checklist with **Watered** and **Snooze 1 day** actions
+- Filter the Plants screen by Active or Given away/lost, plus All, Indoor, Outdoor, Unknown, and Due, combined with search
+- Warn when overnight lows threaten cold-sensitive outdoor plants
 - Support light, dark, and system appearance
-- Export and import a local zip backup of plants, notes, history, settings, and photos
-- Export a shareable **Grove - Plant Diary** PDF showcase of each plant's latest photo, name, and species
+- Export and import a local zip backup of plants, notes, history, settings, photos, placement tags, and unknown plants
+- Export a shareable **Grove - Plant Diary** PDF showcase of each plant's latest photo, name, species, and Indoor/Outdoor tag
 - Check GitHub Releases for a newer APK from Settings
 
 The PDF export is a personal photo, name, and species showcase. The app has no marketplace, share-to-sell, or listing features.
+
+## Version 1.1
+
+- **Photo orientation:** captured and imported JPEGs are decoded with their EXIF orientation applied before Grove re-encodes them, so photos no longer save sideways. A **Rotate 90°** button is available while adding a plant and on the plant detail cover photo and timeline.
+- **Indoor / Outdoor:** each plant stores a placement tag. Choosing Indoor on add, or flipping an existing plant between Indoor and Outdoor, rewrites the watering interval because indoor plants generally need less frequent watering. Overnight cold alerts skip Indoor plants.
+- **Unknown plants:** you can save a plant without Pl@ntNet or a species name. Unknown plants stay clearly marked and can be identified later from plant detail.
+- **Snooze 1 day:** due or overdue plants on the Today checklist can be deferred until tomorrow without logging a watering.
+- **Filter chips:** Plants can be filtered by All, Indoor, Outdoor, Unknown, and Due together with the existing search and Active / Given away or lost filters.
+- **Database:** Room migrates from schema 1 to 2 and defaults existing plants to Outdoor. Local backups restore missing placement tags as Outdoor.
 
 ## Development
 
@@ -74,4 +90,4 @@ The PDF export is a personal photo, name, and species showcase. The app has no m
 ./gradlew assembleRelease
 ```
 
-Unit tests cover watering schedule math, repotting reminders, zone-aware cold flagging, location query building, hidden profile sections, version comparison, and API-limit warning rules.
+Unit tests cover watering schedule math, indoor/outdoor watering recalculation, snooze, plant list filters, unknown-plant handling, photo EXIF orientation mapping, Room placement migration defaults, backup import of older plant records, repotting reminders, zone-aware cold flagging with indoor exclusion, location query building, hidden profile sections, version comparison, and API-limit warning rules.

@@ -4,46 +4,63 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.grove.plantcare.data.local.PlantEntity
 import com.grove.plantcare.di.AppContainer
-import com.grove.plantcare.domain.profile.PlantStatus
+import com.grove.plantcare.domain.plants.PlantListFilter
+import com.grove.plantcare.domain.plants.PlantListItem
+import com.grove.plantcare.domain.plants.PlantStatusFilter
+import com.grove.plantcare.domain.plants.PlantTagFilter
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import java.time.LocalDate
 
-enum class PlantFilter { ACTIVE, ARCHIVED }
+typealias PlantFilter = PlantStatusFilter
 
 data class PlantsUiState(
     val plants: List<PlantEntity> = emptyList(),
-    val filter: PlantFilter = PlantFilter.ACTIVE,
+    val filter: PlantStatusFilter = PlantStatusFilter.ACTIVE,
+    val tagFilter: PlantTagFilter = PlantTagFilter.ALL,
     val query: String = "",
 )
 
 class PlantsViewModel(container: AppContainer) : ViewModel() {
-    private val filter = MutableStateFlow(PlantFilter.ACTIVE)
+    private val filter = MutableStateFlow(PlantStatusFilter.ACTIVE)
+    private val tagFilter = MutableStateFlow(PlantTagFilter.ALL)
     private val query = MutableStateFlow("")
 
     val state: StateFlow<PlantsUiState> = combine(
         container.plantRepository.observePlants(),
         filter,
+        tagFilter,
         query,
-    ) { plants, currentFilter, q ->
+    ) { plants, currentFilter, currentTag, q ->
+        val today = LocalDate.now().toEpochDay()
         val filtered = plants.filter { plant ->
-            val status = PlantStatus.fromStorage(plant.status)
-            val matchesFilter = when (currentFilter) {
-                PlantFilter.ACTIVE -> status.isActive
-                PlantFilter.ARCHIVED -> !status.isActive
-            }
-            val haystack = listOfNotNull(plant.nickname, plant.commonName, plant.scientificName)
-                .joinToString(" ")
-                .lowercase()
-            matchesFilter && (q.isBlank() || haystack.contains(q.trim().lowercase()))
+            PlantListFilter.matches(
+                plant = PlantListItem(
+                    nickname = plant.nickname,
+                    commonName = plant.commonName,
+                    scientificName = plant.scientificName,
+                    status = plant.status,
+                    placement = plant.placement,
+                    nextWateringEpochDay = plant.nextWateringEpochDay,
+                ),
+                statusFilter = currentFilter,
+                tagFilter = currentTag,
+                query = q,
+                todayEpochDay = today,
+            )
         }
-        PlantsUiState(filtered, currentFilter, q)
+        PlantsUiState(filtered, currentFilter, currentTag, q)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PlantsUiState())
 
-    fun setFilter(value: PlantFilter) {
+    fun setFilter(value: PlantStatusFilter) {
         filter.value = value
+    }
+
+    fun setTagFilter(value: PlantTagFilter) {
+        tagFilter.value = value
     }
 
     fun setQuery(value: String) {

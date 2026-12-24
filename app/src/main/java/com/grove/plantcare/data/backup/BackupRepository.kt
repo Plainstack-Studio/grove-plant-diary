@@ -4,9 +4,12 @@ import android.content.Context
 import android.net.Uri
 import com.google.gson.Gson
 import com.grove.plantcare.data.local.GroveDatabase
+import com.grove.plantcare.data.local.PlantEntity
 import com.grove.plantcare.data.local.PlantPhotoEntity
 import com.grove.plantcare.data.media.ImageStore
 import com.grove.plantcare.data.prefs.SettingsStore
+import com.grove.plantcare.domain.model.UnknownPlant
+import com.grove.plantcare.domain.profile.PlantPlacement
 import kotlinx.coroutines.flow.first
 import java.io.File
 import java.util.zip.ZipEntry
@@ -121,7 +124,7 @@ class BackupRepository(
                     ?: restoredPaths.entries.firstOrNull { original.endsWith(File(it.key).name) }?.value
                     ?: backup.photos.firstOrNull { it.plantId == plant.id }?.let { restoredPaths[it.fileName] }
             }
-            dao.insertPlantReplace(plant.copy(coverPhotoPath = cover))
+            dao.insertPlantReplace(sanitizeImportedPlant(plant.copy(coverPhotoPath = cover)))
         }
         backup.watering.forEach { dao.insertWateringReplace(it) }
         backup.photos.forEach { photo ->
@@ -138,5 +141,42 @@ class BackupRepository(
         settingsStore.restoreSettings(backup.settings.toAppSettings())
         settingsStore.setPlantNetApiKey(backup.plantNetApiKey)
         tempDir.deleteRecursively()
+    }
+
+    companion object {
+        fun sanitizeImportedPlant(plant: PlantEntity): PlantEntity {
+            val scientific = plant.scientificName.orEmpty()
+            val common = plant.commonName.orEmpty()
+            val unknown = UnknownPlant.isUnknown(scientific, common)
+            val interval = plant.wateringIntervalDays.takeIf { it > 0 } ?: 3
+            return PlantEntity(
+                id = plant.id,
+                nickname = plant.nickname,
+                scientificName = if (unknown) UnknownPlant.SCIENTIFIC_NAME else scientific,
+                commonName = if (unknown) UnknownPlant.COMMON_NAME else common.ifBlank { scientific },
+                coverPhotoPath = plant.coverPhotoPath,
+                sunlight = plant.sunlight.orEmpty().ifBlank { "Bright, partial sun" },
+                wateringIntervalDays = interval,
+                fertilizerSchedule = plant.fertilizerSchedule.orEmpty().ifBlank {
+                    "Feed monthly during the growing season with a balanced fertilizer."
+                },
+                minSafeTempF = plant.minSafeTempF,
+                minHardyZone = plant.minHardyZone.orEmpty(),
+                careNotes = plant.careNotes.orEmpty(),
+                lastWateredEpochDay = plant.lastWateredEpochDay,
+                nextWateringEpochDay = plant.nextWateringEpochDay,
+                addedEpochDay = plant.addedEpochDay,
+                repotReminderEnabled = plant.repotReminderEnabled,
+                repotIntervalMonths = plant.repotIntervalMonths.takeIf { it > 0 } ?: 15,
+                lastRepottedEpochDay = plant.lastRepottedEpochDay,
+                status = plant.status.orEmpty().ifBlank { "ACTIVE" },
+                statusEpochDay = plant.statusEpochDay,
+                statusNote = plant.statusNote,
+                notes = plant.notes.orEmpty(),
+                createdAtMillis = plant.createdAtMillis,
+                updatedAtMillis = plant.updatedAtMillis,
+                placement = PlantPlacement.fromStorage(plant.placement).name,
+            )
+        }
     }
 }

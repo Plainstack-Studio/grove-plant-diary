@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.grove.plantcare.di.AppContainer
 import com.grove.plantcare.ui.add.AddPlantViewModel
 import com.grove.plantcare.ui.detail.PlantDetailViewModel
+import com.grove.plantcare.ui.identify.IdentifyPlantViewModel
 import com.grove.plantcare.ui.plants.PlantsViewModel
 import com.grove.plantcare.ui.settings.SettingsViewModel
 import com.grove.plantcare.ui.today.TodayViewModel
@@ -22,6 +23,8 @@ class GroveViewModelFactory(
             modelClass.isAssignableFrom(AddPlantViewModel::class.java) -> AddPlantViewModel(container)
             modelClass.isAssignableFrom(PlantDetailViewModel::class.java) ->
                 PlantDetailViewModel(container, requireNotNull(plantId))
+            modelClass.isAssignableFrom(IdentifyPlantViewModel::class.java) ->
+                IdentifyPlantViewModel(container, requireNotNull(plantId))
             else -> error("Unknown ViewModel ${modelClass.name}")
         }
         return vm as T

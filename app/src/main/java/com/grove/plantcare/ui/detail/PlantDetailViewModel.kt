@@ -7,9 +7,11 @@ import com.grove.plantcare.data.local.PlantEntity
 import com.grove.plantcare.data.local.PlantPhotoEntity
 import com.grove.plantcare.data.local.WateringEventEntity
 import com.grove.plantcare.di.AppContainer
+import com.grove.plantcare.domain.profile.PlantPlacement
 import com.grove.plantcare.domain.profile.PlantStatus
 import com.grove.plantcare.domain.profile.ProfileSectionVisibility
 import com.grove.plantcare.domain.profile.ProfileSections
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -22,6 +24,7 @@ data class PlantDetailUiState(
     val plant: PlantEntity? = null,
     val watering: List<WateringEventEntity> = emptyList(),
     val photos: List<PlantPhotoEntity> = emptyList(),
+    val photoRevision: Long = 0L,
     val sections: ProfileSectionVisibility = ProfileSections.visibility(0, null, 0, PlantStatus.ACTIVE),
 )
 
@@ -29,16 +32,20 @@ class PlantDetailViewModel(
     private val container: AppContainer,
     private val plantId: Long,
 ) : ViewModel() {
+    private val photoRevision = MutableStateFlow(0L)
+
     val state: StateFlow<PlantDetailUiState> = combine(
         container.plantRepository.observePlant(plantId),
         container.plantRepository.observeWatering(plantId),
         container.plantRepository.observePhotos(plantId),
-    ) { plant, watering, photos ->
+        photoRevision,
+    ) { plant, watering, photos, revision ->
         val status = PlantStatus.fromStorage(plant?.status)
         PlantDetailUiState(
             plant = plant,
             watering = watering,
             photos = photos,
+            photoRevision = revision,
             sections = ProfileSections.visibility(
                 wateringEventCount = watering.size,
                 notes = plant?.notes,
@@ -83,6 +90,10 @@ class PlantDetailViewModel(
         }
     }
 
+    fun setPlacement(placement: PlantPlacement) {
+        viewModelScope.launch { container.plantRepository.updatePlacement(plantId, placement) }
+    }
+
     fun saveRepot(enabled: Boolean, months: Int, lastRepotted: LocalDate?) {
         viewModelScope.launch {
             container.plantRepository.updateRepotSettings(
@@ -113,6 +124,13 @@ class PlantDetailViewModel(
         viewModelScope.launch {
             val path = container.imageStore.persistFromFile(file)
             container.plantRepository.addPhoto(plantId, path)
+        }
+    }
+
+    fun rotatePhoto(path: String) {
+        viewModelScope.launch {
+            container.plantRepository.rotatePhoto(path)
+            photoRevision.value = photoRevision.value + 1
         }
     }
 

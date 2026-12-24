@@ -2,6 +2,8 @@ package com.grove.plantcare.ui.plants
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -25,11 +27,16 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.grove.plantcare.domain.model.DisplayName
+import com.grove.plantcare.domain.model.UnknownPlant
+import com.grove.plantcare.domain.plants.PlantStatusFilter
+import com.grove.plantcare.domain.plants.PlantTagFilter
+import com.grove.plantcare.domain.profile.PlantPlacement
 import com.grove.plantcare.domain.profile.PlantStatus
 import com.grove.plantcare.ui.components.GroveCard
 import com.grove.plantcare.ui.components.PlantAvatar
 import com.grove.plantcare.ui.formatEpochDay
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PlantsScreen(
     viewModel: PlantsViewModel,
@@ -55,15 +62,38 @@ fun PlantsScreen(
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
-                selected = state.filter == PlantFilter.ACTIVE,
-                onClick = { viewModel.setFilter(PlantFilter.ACTIVE) },
+                selected = state.filter == PlantStatusFilter.ACTIVE,
+                onClick = { viewModel.setFilter(PlantStatusFilter.ACTIVE) },
                 label = { Text("Active") },
             )
             FilterChip(
-                selected = state.filter == PlantFilter.ARCHIVED,
-                onClick = { viewModel.setFilter(PlantFilter.ARCHIVED) },
+                selected = state.filter == PlantStatusFilter.ARCHIVED,
+                onClick = { viewModel.setFilter(PlantStatusFilter.ARCHIVED) },
                 label = { Text("Given away or lost") },
             )
+        }
+        Spacer(Modifier.height(8.dp))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            PlantTagFilter.entries.forEach { tag ->
+                FilterChip(
+                    selected = state.tagFilter == tag,
+                    onClick = { viewModel.setTagFilter(tag) },
+                    label = {
+                        Text(
+                            when (tag) {
+                                PlantTagFilter.ALL -> "All"
+                                PlantTagFilter.INDOOR -> "Indoor"
+                                PlantTagFilter.OUTDOOR -> "Outdoor"
+                                PlantTagFilter.UNKNOWN -> "Unknown"
+                                PlantTagFilter.DUE -> "Due"
+                            },
+                        )
+                    },
+                )
+            }
         }
         Spacer(Modifier.height(8.dp))
         LazyColumn(
@@ -73,8 +103,8 @@ fun PlantsScreen(
             if (state.plants.isEmpty()) {
                 item {
                     Text(
-                        if (state.filter == PlantFilter.ACTIVE) {
-                            "No active plants yet. Tap + to add one by photo or name."
+                        if (state.filter == PlantStatusFilter.ACTIVE) {
+                            "No plants match this view. Tap + to add one by photo, name, or as Unknown."
                         } else {
                             "No plants marked given away or lost."
                         },
@@ -89,26 +119,32 @@ fun PlantsScreen(
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
                             val nick = plant.nickname?.trim().orEmpty()
+                            val unknown = UnknownPlant.isUnknown(plant.scientificName, plant.commonName)
+                            val scientificLabel = if (unknown) "Unknown" else plant.scientificName
                             if (nick.isNotEmpty()) {
                                 Text(nick, style = MaterialTheme.typography.titleLarge)
                                 Text(
-                                    plant.scientificName,
+                                    scientificLabel,
                                     fontStyle = FontStyle.Italic,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
-                                Text(plant.commonName, style = MaterialTheme.typography.bodyMedium)
+                                Text(
+                                    if (unknown) UnknownPlant.COMMON_NAME else plant.commonName,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
                             } else {
                                 Text(
                                     DisplayName.primary(null, plant.commonName, plant.scientificName),
                                     style = MaterialTheme.typography.titleLarge,
                                 )
                                 Text(
-                                    plant.scientificName,
+                                    scientificLabel,
                                     fontStyle = FontStyle.Italic,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
                             val status = PlantStatus.fromStorage(plant.status)
+                            val placement = PlantPlacement.fromStorage(plant.placement)
                             if (!status.isActive) {
                                 Text(
                                     status.name.replace('_', ' ').lowercase().replaceFirstChar { it.titlecase() } +
@@ -117,7 +153,7 @@ fun PlantsScreen(
                                 )
                             } else {
                                 Text(
-                                    "Water every ${plant.wateringIntervalDays} days",
+                                    "${placement.label} · Water every ${plant.wateringIntervalDays} days",
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }

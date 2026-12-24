@@ -45,6 +45,8 @@ import com.grove.plantcare.ui.add.AddPlantScreen
 import com.grove.plantcare.ui.add.AddPlantViewModel
 import com.grove.plantcare.ui.detail.PlantDetailScreen
 import com.grove.plantcare.ui.detail.PlantDetailViewModel
+import com.grove.plantcare.ui.identify.IdentifyPlantScreen
+import com.grove.plantcare.ui.identify.IdentifyPlantViewModel
 import com.grove.plantcare.ui.plants.PlantsScreen
 import com.grove.plantcare.ui.plants.PlantsViewModel
 import com.grove.plantcare.ui.settings.SettingsScreen
@@ -208,7 +210,27 @@ private fun GroveRoot(app: GroveApp, openToday: Boolean) {
                     factory = GroveViewModelFactory(app.container, plantId = id),
                     key = "plant-$id",
                 )
-                PlantDetailScreen(vm, onBack = { navController.popBackStack() })
+                PlantDetailScreen(
+                    vm,
+                    onBack = { navController.popBackStack() },
+                    onIdentify = { navController.navigate("plant/$id/identify") },
+                )
+            }
+            composable(
+                route = "plant/{id}/identify",
+                arguments = listOf(navArgument("id") { type = NavType.LongType }),
+            ) { entry ->
+                val id = entry.arguments?.getLong("id") ?: return@composable
+                val vm: IdentifyPlantViewModel = viewModel(
+                    factory = GroveViewModelFactory(app.container, plantId = id),
+                    key = "identify-$id",
+                )
+                IdentifyPlantScreen(
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() },
+                    onOpenSettings = { navController.navigate("settings") },
+                    onIdentified = { navController.popBackStack() },
+                )
             }
         }
     }

@@ -6,7 +6,7 @@ object DisplayName {
         if (nick.isNotEmpty()) return nick
         val common = commonName.trim()
         if (common.isNotEmpty()) return common
-        return scientificName.trim().ifBlank { "Untitled plant" }
+        return scientificName.trim().ifBlank { UnknownPlant.COMMON_NAME }
     }
 
     fun hasNickname(nickname: String?): Boolean = !nickname.isNullOrBlank()

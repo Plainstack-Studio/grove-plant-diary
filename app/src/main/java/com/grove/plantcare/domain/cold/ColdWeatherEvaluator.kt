@@ -6,6 +6,7 @@ data class ColdPlantInput(
     val minSafeTempF: Double,
     val minHardyZone: UsdaZone?,
     val active: Boolean,
+    val indoor: Boolean = false,
 )
 
 enum class ColdRiskReason {
@@ -62,7 +63,7 @@ object ColdWeatherEvaluator {
         overnightLowF: Double,
         userZone: UsdaZone,
     ): ColdPlantAlert? {
-        if (!plant.active) return null
+        if (!plant.active || plant.indoor) return null
         val threshold = watchThresholdF(plant, userZone)
         if (overnightLowF >= threshold) return null
         val reason = if (overnightLowF < plant.minSafeTempF) {

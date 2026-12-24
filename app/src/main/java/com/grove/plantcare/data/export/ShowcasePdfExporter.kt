@@ -15,6 +15,8 @@ import androidx.core.content.FileProvider
 import com.grove.plantcare.data.local.PlantEntity
 import com.grove.plantcare.data.local.PlantPhotoEntity
 import com.grove.plantcare.domain.model.DisplayName
+import com.grove.plantcare.domain.model.UnknownPlant
+import com.grove.plantcare.domain.profile.PlantPlacement
 import java.io.File
 
 class ShowcasePdfExporter(private val context: Context) {
@@ -139,6 +141,10 @@ class ShowcasePdfExporter(private val context: Context) {
         }
 
         val name = DisplayName.primary(plant.nickname, plant.commonName, plant.scientificName)
+        val placement = PlantPlacement.fromStorage(plant.placement).label
+        val unknown = UnknownPlant.isUnknown(plant.scientificName, plant.commonName)
+        val commonLine = if (unknown) UnknownPlant.COMMON_NAME else plant.commonName
+        val scientificLine = if (unknown) "Species not identified yet" else plant.scientificName
         val namePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.parseColor("#1B2420")
             textSize = 13f
@@ -148,10 +154,10 @@ class ShowcasePdfExporter(private val context: Context) {
             color = Color.parseColor("#4A554F")
             textSize = 11f
         }
-        canvas.drawText(ellipsize(name, namePaint, width - 24f), x + 12f, y + 154f, namePaint)
-        canvas.drawText(ellipsize(plant.commonName, speciesPaint, width - 24f), x + 12f, y + 172f, speciesPaint)
+        canvas.drawText(ellipsize(name, namePaint, width - 24f), x + 12f, y + 150f, namePaint)
+        canvas.drawText(ellipsize("$commonLine · $placement", speciesPaint, width - 24f), x + 12f, y + 168f, speciesPaint)
         speciesPaint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.ITALIC)
-        canvas.drawText(ellipsize(plant.scientificName, speciesPaint, width - 24f), x + 12f, y + 188f, speciesPaint)
+        canvas.drawText(ellipsize(scientificLine, speciesPaint, width - 24f), x + 12f, y + 186f, speciesPaint)
     }
 
     private fun decodeScaled(path: String, reqWidth: Int, reqHeight: Int): Bitmap? {
