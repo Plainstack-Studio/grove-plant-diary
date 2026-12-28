@@ -5,7 +5,7 @@ package com.grove.plantcare.data.update
  * Change [GITHUB_REPOSITORY] when the public repository owner or name changes.
  */
 object UpdateCheckerConfig {
-    const val GITHUB_REPOSITORY = "DickMcFitzwell/grove-plant-diary"
+    const val GITHUB_REPOSITORY = "Plainstack-Studio/grove-plant-diary"
 
     const val LATEST_RELEASE_URL =
         "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/latest"
