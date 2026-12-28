@@ -1,0 +1,2889 @@
+{
+  "fallback": {
+    "method": "Stem cuttings, division, or seed",
+    "bestSeason": "Spring to early summer, during active growth",
+    "steps": [
+      "Check how this kind of plant naturally spreads, such as offsets, runners, suckers, or seed.",
+      "For stem cuttings, take a healthy 8 to 15 cm (3 to 6 inch) tip, remove the lower leaves, and place it in moist, well-draining mix.",
+      "For clumping plants, divide the root ball so each piece has roots and shoots.",
+      "Keep the new plant warm, in bright indirect light, and lightly moist until it is established."
+    ],
+    "expectations": "General guidance for plants without a species-specific entry. Many cuttings and divisions establish in 3 to 8 weeks."
+  },
+  "guides": [
+    {
+      "scientificName": "Hibiscus rosa-sinensis",
+      "commonName": "Tropical hibiscus",
+      "aliases": [
+        "Chinese hibiscus",
+        "Hawaiian hibiscus"
+      ],
+      "method": "Stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take a 10 to 15 cm (4 to 6 inch) tip cutting from healthy, semi-ripe growth and remove the lower leaves.",
+        "Dip the cut end in rooting hormone if available.",
+        "Insert it into moist, well-draining mix and cover loosely with a clear bag to hold humidity.",
+        "Keep it warm, in bright indirect light, and lightly moist until roots form."
+      ],
+      "expectations": "Roots usually form in 4 to 8 weeks. Pot up once new leaves appear."
+    },
+    {
+      "scientificName": "Hibiscus moscheutos",
+      "commonName": "Hardy hibiscus",
+      "aliases": [
+        "Rose mallow",
+        "Swamp hibiscus"
+      ],
+      "method": "Division or stem cuttings",
+      "bestSeason": "Early spring (division) or early summer (cuttings)",
+      "steps": [
+        "For division, lift the clump as new shoots emerge and split it into sections, each with roots and shoots.",
+        "For cuttings, take 10 to 15 cm (4 to 6 inch) softwood tips and remove the lower leaves.",
+        "Plant divisions at the same depth, or root cuttings in moist, free-draining mix.",
+        "Keep watered until established."
+      ],
+      "expectations": "Divisions establish within a season. Cuttings usually root in 3 to 6 weeks."
+    },
+    {
+      "scientificName": "Hibiscus acetosella",
+      "commonName": "Cranberry hibiscus",
+      "aliases": [
+        "False roselle"
+      ],
+      "method": "Stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take a 10 to 15 cm (4 to 6 inch) tip cutting from healthy, semi-ripe growth and remove the lower leaves.",
+        "Dip the cut end in rooting hormone if available.",
+        "Insert it into moist, well-draining mix and cover loosely with a clear bag to hold humidity.",
+        "Keep it warm, in bright indirect light, and lightly moist until roots form."
+      ],
+      "expectations": "Roots usually form in 4 to 8 weeks. Pot up once new leaves appear."
+    },
+    {
+      "scientificName": "Bougainvillea glabra",
+      "commonName": "Bougainvillea",
+      "aliases": [
+        "Paperflower"
+      ],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Cut 15 to 20 cm (6 to 8 inch) pieces of semi-hardwood stem and strip the lower leaves. Wear gloves, since stems are thorny.",
+        "Dip the base in rooting hormone.",
+        "Insert into a gritty, well-draining mix and keep warm and humid.",
+        "Water sparingly so the cutting does not rot."
+      ],
+      "expectations": "Bougainvillea roots slowly, often in 6 to 10 weeks. Wait for steady new growth before potting up."
+    },
+    {
+      "scientificName": "Bougainvillea spectabilis",
+      "commonName": "Great bougainvillea",
+      "aliases": [],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Cut 15 to 20 cm (6 to 8 inch) pieces of semi-hardwood stem and strip the lower leaves. Wear gloves, since stems are thorny.",
+        "Dip the base in rooting hormone.",
+        "Insert into a gritty, well-draining mix and keep warm and humid.",
+        "Water sparingly so the cutting does not rot."
+      ],
+      "expectations": "Bougainvillea roots slowly, often in 6 to 10 weeks. Wait for steady new growth before potting up."
+    },
+    {
+      "scientificName": "Plumeria rubra",
+      "commonName": "Plumeria",
+      "aliases": [
+        "Frangipani"
+      ],
+      "method": "Stem cuttings",
+      "bestSeason": "Late spring to early summer",
+      "steps": [
+        "Cut a 30 to 45 cm (12 to 18 inch) healthy stem tip and let the cut end dry and callus for 1 to 2 weeks in shade.",
+        "Plant the callused end about 8 to 10 cm (3 to 4 inches) deep in a very well-draining mix.",
+        "Water lightly once, then wait until leaves appear before watering regularly.",
+        "Keep in full sun once it starts growing."
+      ],
+      "expectations": "Callused cuttings usually root in 4 to 8 weeks. New plants may take 1 to 3 years to flower."
+    },
+    {
+      "scientificName": "Plumeria obtusa",
+      "commonName": "Singapore plumeria",
+      "aliases": [],
+      "method": "Stem cuttings",
+      "bestSeason": "Late spring to early summer",
+      "steps": [
+        "Cut a 30 to 45 cm (12 to 18 inch) healthy stem tip and let the cut end dry and callus for 1 to 2 weeks in shade.",
+        "Plant the callused end about 8 to 10 cm (3 to 4 inches) deep in a very well-draining mix.",
+        "Water lightly once, then wait until leaves appear before watering regularly.",
+        "Keep in full sun once it starts growing."
+      ],
+      "expectations": "Callused cuttings usually root in 4 to 8 weeks. New plants may take 1 to 3 years to flower."
+    },
+    {
+      "scientificName": "Monstera deliciosa",
+      "commonName": "Monstera",
+      "aliases": [
+        "Swiss cheese plant",
+        "Split-leaf philodendron"
+      ],
+      "method": "Stem cuttings with a node",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut a stem section that includes at least one node, the bump where a leaf or aerial root grows.",
+        "Remove the lowest leaf so the node is bare.",
+        "Root the node in water, changing it weekly, or in moist potting mix or sphagnum moss.",
+        "Keep warm and in bright indirect light."
+      ],
+      "expectations": "Roots usually appear in 2 to 6 weeks. Move water-rooted cuttings to soil once roots are 5 to 8 cm (2 to 3 inches) long."
+    },
+    {
+      "scientificName": "Monstera adansonii",
+      "commonName": "Adanson's monstera",
+      "aliases": [
+        "Swiss cheese vine"
+      ],
+      "method": "Stem cuttings with a node",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut a stem section that includes at least one node, the bump where a leaf or aerial root grows.",
+        "Remove the lowest leaf so the node is bare.",
+        "Root the node in water, changing it weekly, or in moist potting mix or sphagnum moss.",
+        "Keep warm and in bright indirect light."
+      ],
+      "expectations": "Roots usually appear in 2 to 6 weeks. Move water-rooted cuttings to soil once roots are 5 to 8 cm (2 to 3 inches) long."
+    },
+    {
+      "scientificName": "Philodendron hederaceum",
+      "commonName": "Heartleaf philodendron",
+      "aliases": [
+        "Philodendron cordatum"
+      ],
+      "method": "Stem cuttings with a node",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut a stem section that includes at least one node, the bump where a leaf or aerial root grows.",
+        "Remove the lowest leaf so the node is bare.",
+        "Root the node in water, changing it weekly, or in moist potting mix or sphagnum moss.",
+        "Keep warm and in bright indirect light."
+      ],
+      "expectations": "Roots usually appear in 2 to 6 weeks. Move water-rooted cuttings to soil once roots are 5 to 8 cm (2 to 3 inches) long."
+    },
+    {
+      "scientificName": "Philodendron bipinnatifidum",
+      "commonName": "Tree philodendron",
+      "aliases": [
+        "Philodendron selloum",
+        "Thaumatophyllum bipinnatifidum"
+      ],
+      "method": "Stem cuttings with a node",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut a stem section that includes at least one node, the bump where a leaf or aerial root grows.",
+        "Remove the lowest leaf so the node is bare.",
+        "Root the node in water, changing it weekly, or in moist potting mix or sphagnum moss.",
+        "Keep warm and in bright indirect light."
+      ],
+      "expectations": "Roots usually appear in 2 to 6 weeks. Move water-rooted cuttings to soil once roots are 5 to 8 cm (2 to 3 inches) long."
+    },
+    {
+      "scientificName": "Philodendron gloriosum",
+      "commonName": "Gloriosum philodendron",
+      "aliases": [],
+      "method": "Stem cuttings with a node",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut a stem section that includes at least one node, the bump where a leaf or aerial root grows.",
+        "Remove the lowest leaf so the node is bare.",
+        "Root the node in water, changing it weekly, or in moist potting mix or sphagnum moss.",
+        "Keep warm and in bright indirect light."
+      ],
+      "expectations": "Roots usually appear in 2 to 6 weeks. Move water-rooted cuttings to soil once roots are 5 to 8 cm (2 to 3 inches) long."
+    },
+    {
+      "scientificName": "Epipremnum aureum",
+      "commonName": "Pothos",
+      "aliases": [
+        "Golden pothos",
+        "Devil's ivy"
+      ],
+      "method": "Stem cuttings with a node",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut a stem section that includes at least one node, the bump where a leaf or aerial root grows.",
+        "Remove the lowest leaf so the node is bare.",
+        "Root the node in water, changing it weekly, or in moist potting mix or sphagnum moss.",
+        "Keep warm and in bright indirect light."
+      ],
+      "expectations": "Roots usually appear in 2 to 6 weeks. Move water-rooted cuttings to soil once roots are 5 to 8 cm (2 to 3 inches) long."
+    },
+    {
+      "scientificName": "Citrus × sinensis",
+      "commonName": "Sweet orange",
+      "aliases": [
+        "Orange",
+        "Citrus sinensis"
+      ],
+      "method": "Semi-hardwood cuttings or air layering",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) semi-hardwood cuttings and remove the lower leaves, keeping two or three at the top.",
+        "Dip the base in rooting hormone and insert into a free-draining mix.",
+        "Cover loosely to keep humidity high and keep warm in bright indirect light.",
+        "For larger branches, air layering also works: wound the bark, wrap with moist sphagnum, and cover with plastic until roots form."
+      ],
+      "expectations": "Cuttings can take 6 to 12 weeks to root. Note that cutting-grown citrus may differ from grafted nursery trees in vigor and fruit timing."
+    },
+    {
+      "scientificName": "Citrus × limon",
+      "commonName": "Lemon",
+      "aliases": [
+        "Citrus limon",
+        "Meyer lemon"
+      ],
+      "method": "Semi-hardwood cuttings or air layering",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) semi-hardwood cuttings and remove the lower leaves, keeping two or three at the top.",
+        "Dip the base in rooting hormone and insert into a free-draining mix.",
+        "Cover loosely to keep humidity high and keep warm in bright indirect light.",
+        "For larger branches, air layering also works: wound the bark, wrap with moist sphagnum, and cover with plastic until roots form."
+      ],
+      "expectations": "Cuttings can take 6 to 12 weeks to root. Note that cutting-grown citrus may differ from grafted nursery trees in vigor and fruit timing."
+    },
+    {
+      "scientificName": "Citrus aurantiifolia",
+      "commonName": "Key lime",
+      "aliases": [
+        "Mexican lime"
+      ],
+      "method": "Semi-hardwood cuttings or air layering",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) semi-hardwood cuttings and remove the lower leaves, keeping two or three at the top.",
+        "Dip the base in rooting hormone and insert into a free-draining mix.",
+        "Cover loosely to keep humidity high and keep warm in bright indirect light.",
+        "For larger branches, air layering also works: wound the bark, wrap with moist sphagnum, and cover with plastic until roots form."
+      ],
+      "expectations": "Cuttings can take 6 to 12 weeks to root. Note that cutting-grown citrus may differ from grafted nursery trees in vigor and fruit timing."
+    },
+    {
+      "scientificName": "Citrus reticulata",
+      "commonName": "Mandarin",
+      "aliases": [
+        "Tangerine",
+        "Clementine"
+      ],
+      "method": "Semi-hardwood cuttings or air layering",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) semi-hardwood cuttings and remove the lower leaves, keeping two or three at the top.",
+        "Dip the base in rooting hormone and insert into a free-draining mix.",
+        "Cover loosely to keep humidity high and keep warm in bright indirect light.",
+        "For larger branches, air layering also works: wound the bark, wrap with moist sphagnum, and cover with plastic until roots form."
+      ],
+      "expectations": "Cuttings can take 6 to 12 weeks to root. Note that cutting-grown citrus may differ from grafted nursery trees in vigor and fruit timing."
+    },
+    {
+      "scientificName": "Citrus × paradisi",
+      "commonName": "Grapefruit",
+      "aliases": [
+        "Citrus paradisi"
+      ],
+      "method": "Semi-hardwood cuttings or air layering",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) semi-hardwood cuttings and remove the lower leaves, keeping two or three at the top.",
+        "Dip the base in rooting hormone and insert into a free-draining mix.",
+        "Cover loosely to keep humidity high and keep warm in bright indirect light.",
+        "For larger branches, air layering also works: wound the bark, wrap with moist sphagnum, and cover with plastic until roots form."
+      ],
+      "expectations": "Cuttings can take 6 to 12 weeks to root. Note that cutting-grown citrus may differ from grafted nursery trees in vigor and fruit timing."
+    },
+    {
+      "scientificName": "Fortunella margarita",
+      "commonName": "Kumquat",
+      "aliases": [
+        "Nagami kumquat"
+      ],
+      "method": "Semi-hardwood cuttings or air layering",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) semi-hardwood cuttings and remove the lower leaves, keeping two or three at the top.",
+        "Dip the base in rooting hormone and insert into a free-draining mix.",
+        "Cover loosely to keep humidity high and keep warm in bright indirect light.",
+        "For larger branches, air layering also works: wound the bark, wrap with moist sphagnum, and cover with plastic until roots form."
+      ],
+      "expectations": "Cuttings can take 6 to 12 weeks to root. Note that cutting-grown citrus may differ from grafted nursery trees in vigor and fruit timing."
+    },
+    {
+      "scientificName": "Citrus japonica",
+      "commonName": "Kumquat",
+      "aliases": [],
+      "method": "Semi-hardwood cuttings or air layering",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) semi-hardwood cuttings and remove the lower leaves, keeping two or three at the top.",
+        "Dip the base in rooting hormone and insert into a free-draining mix.",
+        "Cover loosely to keep humidity high and keep warm in bright indirect light.",
+        "For larger branches, air layering also works: wound the bark, wrap with moist sphagnum, and cover with plastic until roots form."
+      ],
+      "expectations": "Cuttings can take 6 to 12 weeks to root. Note that cutting-grown citrus may differ from grafted nursery trees in vigor and fruit timing."
+    },
+    {
+      "scientificName": "Sabal palmetto",
+      "commonName": "Sabal palm",
+      "aliases": [
+        "Cabbage palm",
+        "Cabbage palmetto"
+      ],
+      "method": "Seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Collect ripe fruit and clean the flesh from the seeds.",
+        "Soak seeds in warm water for 1 to 3 days, changing the water daily.",
+        "Sow about 1 cm (half an inch) deep in a free-draining mix and keep warm, around 27 to 32 °C (80 to 90 °F), and moist.",
+        "Move seedlings to individual pots once they have one or two leaves."
+      ],
+      "expectations": "Palms are slow. Germination can take 1 to 6 months depending on species, and seedlings grow slowly at first."
+    },
+    {
+      "scientificName": "Serenoa repens",
+      "commonName": "Saw palmetto",
+      "aliases": [],
+      "method": "Seed or careful division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Clean ripe seeds and soak them for a day or two.",
+        "Sow in a free-draining mix and keep warm and moist.",
+        "Established clumps can sometimes be divided, but the roots resent disturbance, so divide only when necessary."
+      ],
+      "expectations": "Seeds may take several months to germinate, and growth is slow."
+    },
+    {
+      "scientificName": "Phoenix roebelenii",
+      "commonName": "Pygmy date palm",
+      "aliases": [
+        "Robellini palm"
+      ],
+      "method": "Seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Collect ripe fruit and clean the flesh from the seeds.",
+        "Soak seeds in warm water for 1 to 3 days, changing the water daily.",
+        "Sow about 1 cm (half an inch) deep in a free-draining mix and keep warm, around 27 to 32 °C (80 to 90 °F), and moist.",
+        "Move seedlings to individual pots once they have one or two leaves."
+      ],
+      "expectations": "Palms are slow. Germination can take 1 to 6 months depending on species, and seedlings grow slowly at first."
+    },
+    {
+      "scientificName": "Phoenix dactylifera",
+      "commonName": "Date palm",
+      "aliases": [],
+      "method": "Seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Collect ripe fruit and clean the flesh from the seeds.",
+        "Soak seeds in warm water for 1 to 3 days, changing the water daily.",
+        "Sow about 1 cm (half an inch) deep in a free-draining mix and keep warm, around 27 to 32 °C (80 to 90 °F), and moist.",
+        "Move seedlings to individual pots once they have one or two leaves."
+      ],
+      "expectations": "Palms are slow. Germination can take 1 to 6 months depending on species, and seedlings grow slowly at first."
+    },
+    {
+      "scientificName": "Syagrus romanzoffiana",
+      "commonName": "Queen palm",
+      "aliases": [],
+      "method": "Seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Collect ripe fruit and clean the flesh from the seeds.",
+        "Soak seeds in warm water for 1 to 3 days, changing the water daily.",
+        "Sow about 1 cm (half an inch) deep in a free-draining mix and keep warm, around 27 to 32 °C (80 to 90 °F), and moist.",
+        "Move seedlings to individual pots once they have one or two leaves."
+      ],
+      "expectations": "Palms are slow. Germination can take 1 to 6 months depending on species, and seedlings grow slowly at first."
+    },
+    {
+      "scientificName": "Adonidia merrillii",
+      "commonName": "Christmas palm",
+      "aliases": [
+        "Manila palm"
+      ],
+      "method": "Seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Collect ripe fruit and clean the flesh from the seeds.",
+        "Soak seeds in warm water for 1 to 3 days, changing the water daily.",
+        "Sow about 1 cm (half an inch) deep in a free-draining mix and keep warm, around 27 to 32 °C (80 to 90 °F), and moist.",
+        "Move seedlings to individual pots once they have one or two leaves."
+      ],
+      "expectations": "Palms are slow. Germination can take 1 to 6 months depending on species, and seedlings grow slowly at first."
+    },
+    {
+      "scientificName": "Wodyetia bifurcata",
+      "commonName": "Foxtail palm",
+      "aliases": [],
+      "method": "Seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Collect ripe fruit and clean the flesh from the seeds.",
+        "Soak seeds in warm water for 1 to 3 days, changing the water daily.",
+        "Sow about 1 cm (half an inch) deep in a free-draining mix and keep warm, around 27 to 32 °C (80 to 90 °F), and moist.",
+        "Move seedlings to individual pots once they have one or two leaves."
+      ],
+      "expectations": "Palms are slow. Germination can take 1 to 6 months depending on species, and seedlings grow slowly at first."
+    },
+    {
+      "scientificName": "Dypsis lutescens",
+      "commonName": "Areca palm",
+      "aliases": [
+        "Butterfly palm",
+        "Golden cane palm"
+      ],
+      "method": "Division of clumps",
+      "bestSeason": "Spring",
+      "steps": [
+        "Remove the palm from its pot or lift the clump.",
+        "Gently separate rooted stems or divisions, keeping a good share of roots on each.",
+        "Pot each division in fresh, well-draining mix at the same depth.",
+        "Keep shaded and moist for a few weeks while roots recover."
+      ],
+      "expectations": "Divisions usually settle in within 4 to 8 weeks. Avoid dividing into very small pieces."
+    },
+    {
+      "scientificName": "Rhapis excelsa",
+      "commonName": "Lady palm",
+      "aliases": [],
+      "method": "Division of clumps",
+      "bestSeason": "Spring",
+      "steps": [
+        "Remove the palm from its pot or lift the clump.",
+        "Gently separate rooted stems or divisions, keeping a good share of roots on each.",
+        "Pot each division in fresh, well-draining mix at the same depth.",
+        "Keep shaded and moist for a few weeks while roots recover."
+      ],
+      "expectations": "Divisions usually settle in within 4 to 8 weeks. Avoid dividing into very small pieces."
+    },
+    {
+      "scientificName": "Cocos nucifera",
+      "commonName": "Coconut palm",
+      "aliases": [],
+      "method": "Seed (whole sprouted coconut)",
+      "bestSeason": "Warm season",
+      "steps": [
+        "Choose a ripe, heavy coconut that sloshes with water.",
+        "Lay it on its side, partly buried, in a warm, moist, well-draining spot or large container.",
+        "Keep warm and moist until a shoot emerges from one of the eyes."
+      ],
+      "expectations": "Sprouting usually takes 3 to 6 months. Coconuts need steady tropical warmth."
+    },
+    {
+      "scientificName": "Bismarckia nobilis",
+      "commonName": "Bismarck palm",
+      "aliases": [],
+      "method": "Seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Collect ripe fruit and clean the flesh from the seeds.",
+        "Soak seeds in warm water for 1 to 3 days, changing the water daily.",
+        "Sow about 1 cm (half an inch) deep in a free-draining mix and keep warm, around 27 to 32 °C (80 to 90 °F), and moist.",
+        "Move seedlings to individual pots once they have one or two leaves."
+      ],
+      "expectations": "Palms are slow. Germination can take 1 to 6 months depending on species, and seedlings grow slowly at first."
+    },
+    {
+      "scientificName": "Washingtonia robusta",
+      "commonName": "Mexican fan palm",
+      "aliases": [],
+      "method": "Seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Collect ripe fruit and clean the flesh from the seeds.",
+        "Soak seeds in warm water for 1 to 3 days, changing the water daily.",
+        "Sow about 1 cm (half an inch) deep in a free-draining mix and keep warm, around 27 to 32 °C (80 to 90 °F), and moist.",
+        "Move seedlings to individual pots once they have one or two leaves."
+      ],
+      "expectations": "Palms are slow. Germination can take 1 to 6 months depending on species, and seedlings grow slowly at first."
+    },
+    {
+      "scientificName": "Livistona chinensis",
+      "commonName": "Chinese fan palm",
+      "aliases": [],
+      "method": "Seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Collect ripe fruit and clean the flesh from the seeds.",
+        "Soak seeds in warm water for 1 to 3 days, changing the water daily.",
+        "Sow about 1 cm (half an inch) deep in a free-draining mix and keep warm, around 27 to 32 °C (80 to 90 °F), and moist.",
+        "Move seedlings to individual pots once they have one or two leaves."
+      ],
+      "expectations": "Palms are slow. Germination can take 1 to 6 months depending on species, and seedlings grow slowly at first."
+    },
+    {
+      "scientificName": "Archontophoenix alexandrae",
+      "commonName": "Alexander palm",
+      "aliases": [
+        "King palm"
+      ],
+      "method": "Seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Collect ripe fruit and clean the flesh from the seeds.",
+        "Soak seeds in warm water for 1 to 3 days, changing the water daily.",
+        "Sow about 1 cm (half an inch) deep in a free-draining mix and keep warm, around 27 to 32 °C (80 to 90 °F), and moist.",
+        "Move seedlings to individual pots once they have one or two leaves."
+      ],
+      "expectations": "Palms are slow. Germination can take 1 to 6 months depending on species, and seedlings grow slowly at first."
+    },
+    {
+      "scientificName": "Codiaeum variegatum",
+      "commonName": "Croton",
+      "aliases": [
+        "Garden croton"
+      ],
+      "method": "Stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut a 10 to 15 cm (4 to 6 inch) stem tip, or use sections of bare cane laid or stood in mix.",
+        "Remove lower leaves and let the cut end dry for a few hours.",
+        "Insert into moist, well-draining mix, or root in water.",
+        "Keep warm and humid in bright indirect light."
+      ],
+      "expectations": "Roots usually form in 3 to 8 weeks. Wear gloves with croton, whose sap can irritate skin."
+    },
+    {
+      "scientificName": "Aechmea fasciata",
+      "commonName": "Silver vase bromeliad",
+      "aliases": [
+        "Urn plant"
+      ],
+      "method": "Offsets (pups)",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Wait until a pup at the base of the mother plant is about one-third to one-half the mother's size.",
+        "Separate it with a clean, sharp knife, keeping any roots attached.",
+        "Pot it in a loose, free-draining bromeliad mix.",
+        "Keep warm, in bright indirect light, and lightly moist."
+      ],
+      "expectations": "Pups establish in a few weeks and may flower in 1 to 3 years. The mother plant slowly declines after flowering but keeps producing pups."
+    },
+    {
+      "scientificName": "Guzmania lingulata",
+      "commonName": "Scarlet star bromeliad",
+      "aliases": [
+        "Guzmania"
+      ],
+      "method": "Offsets (pups)",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Wait until a pup at the base of the mother plant is about one-third to one-half the mother's size.",
+        "Separate it with a clean, sharp knife, keeping any roots attached.",
+        "Pot it in a loose, free-draining bromeliad mix.",
+        "Keep warm, in bright indirect light, and lightly moist."
+      ],
+      "expectations": "Pups establish in a few weeks and may flower in 1 to 3 years. The mother plant slowly declines after flowering but keeps producing pups."
+    },
+    {
+      "scientificName": "Neoregelia carolinae",
+      "commonName": "Blushing bromeliad",
+      "aliases": [
+        "Neoregelia"
+      ],
+      "method": "Offsets (pups)",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Wait until a pup at the base of the mother plant is about one-third to one-half the mother's size.",
+        "Separate it with a clean, sharp knife, keeping any roots attached.",
+        "Pot it in a loose, free-draining bromeliad mix.",
+        "Keep warm, in bright indirect light, and lightly moist."
+      ],
+      "expectations": "Pups establish in a few weeks and may flower in 1 to 3 years. The mother plant slowly declines after flowering but keeps producing pups."
+    },
+    {
+      "scientificName": "Tillandsia usneoides",
+      "commonName": "Spanish moss",
+      "aliases": [],
+      "method": "Division or cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Pull or cut healthy strands into sections at least 15 to 20 cm (6 to 8 inches) long.",
+        "Drape or hang the sections where air circulates.",
+        "Mist or soak regularly and let them dry fully between waterings."
+      ],
+      "expectations": "Divisions keep growing slowly and form new strands over months."
+    },
+    {
+      "scientificName": "Ananas comosus",
+      "commonName": "Pineapple",
+      "aliases": [],
+      "method": "Crown, slips, or suckers",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Twist or cut the leafy crown from a ripe pineapple, or remove slips or suckers from the base.",
+        "Strip the lowest leaves and let the base dry for a day or two.",
+        "Plant in a free-draining mix, or root the crown in water.",
+        "Keep warm and in bright light."
+      ],
+      "expectations": "Roots form in 3 to 8 weeks. A crown-grown plant may take 2 to 3 years to fruit."
+    },
+    {
+      "scientificName": "Musa acuminata",
+      "commonName": "Banana",
+      "aliases": [
+        "Edible banana",
+        "Dwarf Cavendish"
+      ],
+      "method": "Division of suckers (pups)",
+      "bestSeason": "Spring to early summer",
+      "steps": [
+        "Choose a sucker at least 30 cm (1 foot) tall growing from the base.",
+        "Cut it away from the parent with a sharp spade, keeping a piece of the underground stem and roots.",
+        "Trim the leaves back by about half and plant at the same depth in rich, moist soil.",
+        "Keep watered and shaded until new growth appears."
+      ],
+      "expectations": "Suckers usually resume growth in 2 to 6 weeks."
+    },
+    {
+      "scientificName": "Musa basjoo",
+      "commonName": "Japanese banana",
+      "aliases": [
+        "Hardy banana"
+      ],
+      "method": "Division of suckers (pups)",
+      "bestSeason": "Spring to early summer",
+      "steps": [
+        "Choose a sucker at least 30 cm (1 foot) tall growing from the base.",
+        "Cut it away from the parent with a sharp spade, keeping a piece of the underground stem and roots.",
+        "Trim the leaves back by about half and plant at the same depth in rich, moist soil.",
+        "Keep watered and shaded until new growth appears."
+      ],
+      "expectations": "Suckers usually resume growth in 2 to 6 weeks."
+    },
+    {
+      "scientificName": "Strelitzia reginae",
+      "commonName": "Bird of paradise",
+      "aliases": [],
+      "method": "Division of rhizomes",
+      "bestSeason": "Spring",
+      "steps": [
+        "Lift the clump or remove it from its pot.",
+        "Cut or pull the rhizomes into sections, each with at least one or two healthy shoots or buds and some roots.",
+        "Replant at the same depth in fresh, rich, well-draining soil.",
+        "Water well and keep warm."
+      ],
+      "expectations": "Divisions usually establish within a few weeks. Flowering may pause for a season after dividing."
+    },
+    {
+      "scientificName": "Strelitzia nicolai",
+      "commonName": "White bird of paradise",
+      "aliases": [
+        "Giant bird of paradise"
+      ],
+      "method": "Division of rhizomes",
+      "bestSeason": "Spring",
+      "steps": [
+        "Lift the clump or remove it from its pot.",
+        "Cut or pull the rhizomes into sections, each with at least one or two healthy shoots or buds and some roots.",
+        "Replant at the same depth in fresh, rich, well-draining soil.",
+        "Water well and keep warm."
+      ],
+      "expectations": "Divisions usually establish within a few weeks. Flowering may pause for a season after dividing."
+    },
+    {
+      "scientificName": "Heliconia rostrata",
+      "commonName": "Hanging lobster claw",
+      "aliases": [
+        "Heliconia"
+      ],
+      "method": "Division of rhizomes",
+      "bestSeason": "Spring",
+      "steps": [
+        "Lift the clump or remove it from its pot.",
+        "Cut or pull the rhizomes into sections, each with at least one or two healthy shoots or buds and some roots.",
+        "Replant at the same depth in fresh, rich, well-draining soil.",
+        "Water well and keep warm."
+      ],
+      "expectations": "Divisions usually establish within a few weeks. Flowering may pause for a season after dividing."
+    },
+    {
+      "scientificName": "Alpinia zerumbet",
+      "commonName": "Shell ginger",
+      "aliases": [],
+      "method": "Division of rhizomes",
+      "bestSeason": "Spring",
+      "steps": [
+        "Lift the clump or remove it from its pot.",
+        "Cut or pull the rhizomes into sections, each with at least one or two healthy shoots or buds and some roots.",
+        "Replant at the same depth in fresh, rich, well-draining soil.",
+        "Water well and keep warm."
+      ],
+      "expectations": "Divisions usually establish within a few weeks. Flowering may pause for a season after dividing."
+    },
+    {
+      "scientificName": "Alpinia purpurata",
+      "commonName": "Red ginger",
+      "aliases": [],
+      "method": "Division of rhizomes",
+      "bestSeason": "Spring",
+      "steps": [
+        "Lift the clump or remove it from its pot.",
+        "Cut or pull the rhizomes into sections, each with at least one or two healthy shoots or buds and some roots.",
+        "Replant at the same depth in fresh, rich, well-draining soil.",
+        "Water well and keep warm."
+      ],
+      "expectations": "Divisions usually establish within a few weeks. Flowering may pause for a season after dividing."
+    },
+    {
+      "scientificName": "Etlingera elatior",
+      "commonName": "Torch ginger",
+      "aliases": [],
+      "method": "Division of rhizomes",
+      "bestSeason": "Spring",
+      "steps": [
+        "Lift the clump or remove it from its pot.",
+        "Cut or pull the rhizomes into sections, each with at least one or two healthy shoots or buds and some roots.",
+        "Replant at the same depth in fresh, rich, well-draining soil.",
+        "Water well and keep warm."
+      ],
+      "expectations": "Divisions usually establish within a few weeks. Flowering may pause for a season after dividing."
+    },
+    {
+      "scientificName": "Ixora coccinea",
+      "commonName": "Ixora",
+      "aliases": [
+        "Jungle geranium",
+        "Flame of the woods"
+      ],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Gardenia jasminoides",
+      "commonName": "Gardenia",
+      "aliases": [
+        "Cape jasmine"
+      ],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Nerium oleander",
+      "commonName": "Oleander",
+      "aliases": [],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Allamanda cathartica",
+      "commonName": "Golden trumpet",
+      "aliases": [
+        "Allamanda"
+      ],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Mandevilla splendens",
+      "commonName": "Mandevilla",
+      "aliases": [
+        "Rocktrumpet"
+      ],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Dipladenia sanderi",
+      "commonName": "Dipladenia",
+      "aliases": [
+        "Mandevilla sanderi"
+      ],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Jasminum sambac",
+      "commonName": "Arabian jasmine",
+      "aliases": [
+        "Pikake"
+      ],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Trachelospermum jasminoides",
+      "commonName": "Confederate jasmine",
+      "aliases": [
+        "Star jasmine"
+      ],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Bougainvillea",
+      "commonName": "Bougainvillea",
+      "aliases": [],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Cut 15 to 20 cm (6 to 8 inch) pieces of semi-hardwood stem and strip the lower leaves. Wear gloves, since stems are thorny.",
+        "Dip the base in rooting hormone.",
+        "Insert into a gritty, well-draining mix and keep warm and humid.",
+        "Water sparingly so the cutting does not rot."
+      ],
+      "expectations": "Bougainvillea roots slowly, often in 6 to 10 weeks. Wait for steady new growth before potting up."
+    },
+    {
+      "scientificName": "Pentas lanceolata",
+      "commonName": "Pentas",
+      "aliases": [
+        "Egyptian starcluster"
+      ],
+      "method": "Softwood or semi-hardwood cuttings, or seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 12 cm (3 to 5 inch) tip cuttings from non-flowering stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, free-draining mix and keep humid and warm.",
+        "Alternatively, sow fresh seed in spring in a warm spot."
+      ],
+      "expectations": "Cuttings usually root in 2 to 6 weeks. Seedlings vary and may take a season to flower."
+    },
+    {
+      "scientificName": "Lantana camara",
+      "commonName": "Lantana",
+      "aliases": [],
+      "method": "Softwood or semi-hardwood cuttings, or seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 12 cm (3 to 5 inch) tip cuttings from non-flowering stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, free-draining mix and keep humid and warm.",
+        "Alternatively, sow fresh seed in spring in a warm spot."
+      ],
+      "expectations": "Cuttings usually root in 2 to 6 weeks. Seedlings vary and may take a season to flower."
+    },
+    {
+      "scientificName": "Duranta erecta",
+      "commonName": "Golden dewdrop",
+      "aliases": [
+        "Skyflower"
+      ],
+      "method": "Softwood or semi-hardwood cuttings, or seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 12 cm (3 to 5 inch) tip cuttings from non-flowering stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, free-draining mix and keep humid and warm.",
+        "Alternatively, sow fresh seed in spring in a warm spot."
+      ],
+      "expectations": "Cuttings usually root in 2 to 6 weeks. Seedlings vary and may take a season to flower."
+    },
+    {
+      "scientificName": "Hamelia patens",
+      "commonName": "Firebush",
+      "aliases": [],
+      "method": "Softwood or semi-hardwood cuttings, or seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 12 cm (3 to 5 inch) tip cuttings from non-flowering stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, free-draining mix and keep humid and warm.",
+        "Alternatively, sow fresh seed in spring in a warm spot."
+      ],
+      "expectations": "Cuttings usually root in 2 to 6 weeks. Seedlings vary and may take a season to flower."
+    },
+    {
+      "scientificName": "Tecoma stans",
+      "commonName": "Yellow elder",
+      "aliases": [
+        "Esperanza"
+      ],
+      "method": "Softwood or semi-hardwood cuttings, or seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 12 cm (3 to 5 inch) tip cuttings from non-flowering stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, free-draining mix and keep humid and warm.",
+        "Alternatively, sow fresh seed in spring in a warm spot."
+      ],
+      "expectations": "Cuttings usually root in 2 to 6 weeks. Seedlings vary and may take a season to flower."
+    },
+    {
+      "scientificName": "Caesalpinia pulcherrima",
+      "commonName": "Pride of Barbados",
+      "aliases": [
+        "Dwarf poinciana"
+      ],
+      "method": "Softwood or semi-hardwood cuttings, or seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 12 cm (3 to 5 inch) tip cuttings from non-flowering stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, free-draining mix and keep humid and warm.",
+        "Alternatively, sow fresh seed in spring in a warm spot."
+      ],
+      "expectations": "Cuttings usually root in 2 to 6 weeks. Seedlings vary and may take a season to flower."
+    },
+    {
+      "scientificName": "Delonix regia",
+      "commonName": "Royal poinciana",
+      "aliases": [
+        "Flamboyant tree"
+      ],
+      "method": "Seed",
+      "bestSeason": "Spring",
+      "steps": [
+        "Nick or lightly sand hard seed coats, then soak seeds in warm water for 12 to 24 hours.",
+        "Sow about 1 cm (half an inch) deep in free-draining mix.",
+        "Keep warm and moist until germination.",
+        "Pot seedlings on once they have a few true leaves."
+      ],
+      "expectations": "Germination usually takes 1 to 4 weeks. Trees grown from seed may take several years to flower."
+    },
+    {
+      "scientificName": "Tabebuia caraiba",
+      "commonName": "Silver trumpet tree",
+      "aliases": [
+        "Tabebuia aurea"
+      ],
+      "method": "Seed",
+      "bestSeason": "Spring",
+      "steps": [
+        "Nick or lightly sand hard seed coats, then soak seeds in warm water for 12 to 24 hours.",
+        "Sow about 1 cm (half an inch) deep in free-draining mix.",
+        "Keep warm and moist until germination.",
+        "Pot seedlings on once they have a few true leaves."
+      ],
+      "expectations": "Germination usually takes 1 to 4 weeks. Trees grown from seed may take several years to flower."
+    },
+    {
+      "scientificName": "Handroanthus impetiginosus",
+      "commonName": "Pink trumpet tree",
+      "aliases": [
+        "Tabebuia impetiginosa"
+      ],
+      "method": "Seed",
+      "bestSeason": "Spring",
+      "steps": [
+        "Nick or lightly sand hard seed coats, then soak seeds in warm water for 12 to 24 hours.",
+        "Sow about 1 cm (half an inch) deep in free-draining mix.",
+        "Keep warm and moist until germination.",
+        "Pot seedlings on once they have a few true leaves."
+      ],
+      "expectations": "Germination usually takes 1 to 4 weeks. Trees grown from seed may take several years to flower."
+    },
+    {
+      "scientificName": "Cassia fistula",
+      "commonName": "Golden shower tree",
+      "aliases": [],
+      "method": "Seed",
+      "bestSeason": "Spring",
+      "steps": [
+        "Nick or lightly sand hard seed coats, then soak seeds in warm water for 12 to 24 hours.",
+        "Sow about 1 cm (half an inch) deep in free-draining mix.",
+        "Keep warm and moist until germination.",
+        "Pot seedlings on once they have a few true leaves."
+      ],
+      "expectations": "Germination usually takes 1 to 4 weeks. Trees grown from seed may take several years to flower."
+    },
+    {
+      "scientificName": "Bauhinia variegata",
+      "commonName": "Orchid tree",
+      "aliases": [
+        "Purple orchid tree"
+      ],
+      "method": "Seed",
+      "bestSeason": "Spring",
+      "steps": [
+        "Nick or lightly sand hard seed coats, then soak seeds in warm water for 12 to 24 hours.",
+        "Sow about 1 cm (half an inch) deep in free-draining mix.",
+        "Keep warm and moist until germination.",
+        "Pot seedlings on once they have a few true leaves."
+      ],
+      "expectations": "Germination usually takes 1 to 4 weeks. Trees grown from seed may take several years to flower."
+    },
+    {
+      "scientificName": "Plumbago auriculata",
+      "commonName": "Cape plumbago",
+      "aliases": [
+        "Blue plumbago"
+      ],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Tibouchina urvilleana",
+      "commonName": "Princess flower",
+      "aliases": [
+        "Glory bush"
+      ],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Brunfelsia pauciflora",
+      "commonName": "Yesterday-today-and-tomorrow",
+      "aliases": [
+        "Brunfelsia"
+      ],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Ficus lyrata",
+      "commonName": "Fiddle-leaf fig",
+      "aliases": [],
+      "method": "Stem cuttings or air layering",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) stem tip cuttings with two or three leaves, or air layer a thicker stem.",
+        "Let the milky sap stop flowing, then dip the base in rooting hormone.",
+        "Root in moist mix or water, keeping warm and humid.",
+        "For air layering, wound the stem, wrap with moist sphagnum, cover with plastic, and cut below the roots once they show."
+      ],
+      "expectations": "Cuttings usually root in 4 to 8 weeks. Ficus sap can irritate skin, so wear gloves."
+    },
+    {
+      "scientificName": "Ficus elastica",
+      "commonName": "Rubber plant",
+      "aliases": [],
+      "method": "Stem cuttings or air layering",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) stem tip cuttings with two or three leaves, or air layer a thicker stem.",
+        "Let the milky sap stop flowing, then dip the base in rooting hormone.",
+        "Root in moist mix or water, keeping warm and humid.",
+        "For air layering, wound the stem, wrap with moist sphagnum, cover with plastic, and cut below the roots once they show."
+      ],
+      "expectations": "Cuttings usually root in 4 to 8 weeks. Ficus sap can irritate skin, so wear gloves."
+    },
+    {
+      "scientificName": "Ficus microcarpa",
+      "commonName": "Green island ficus",
+      "aliases": [
+        "Indian laurel"
+      ],
+      "method": "Stem cuttings or air layering",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) stem tip cuttings with two or three leaves, or air layer a thicker stem.",
+        "Let the milky sap stop flowing, then dip the base in rooting hormone.",
+        "Root in moist mix or water, keeping warm and humid.",
+        "For air layering, wound the stem, wrap with moist sphagnum, cover with plastic, and cut below the roots once they show."
+      ],
+      "expectations": "Cuttings usually root in 4 to 8 weeks. Ficus sap can irritate skin, so wear gloves."
+    },
+    {
+      "scientificName": "Schefflera arboricola",
+      "commonName": "Dwarf umbrella tree",
+      "aliases": [],
+      "method": "Stem cuttings or air layering",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) stem tip cuttings with two or three leaves, or air layer a thicker stem.",
+        "Let the milky sap stop flowing, then dip the base in rooting hormone.",
+        "Root in moist mix or water, keeping warm and humid.",
+        "For air layering, wound the stem, wrap with moist sphagnum, cover with plastic, and cut below the roots once they show."
+      ],
+      "expectations": "Cuttings usually root in 4 to 8 weeks. Ficus sap can irritate skin, so wear gloves."
+    },
+    {
+      "scientificName": "Heptapleurum arboricola",
+      "commonName": "Dwarf umbrella tree",
+      "aliases": [
+        "Schefflera arboricola"
+      ],
+      "method": "Stem cuttings or air layering",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) stem tip cuttings with two or three leaves, or air layer a thicker stem.",
+        "Let the milky sap stop flowing, then dip the base in rooting hormone.",
+        "Root in moist mix or water, keeping warm and humid.",
+        "For air layering, wound the stem, wrap with moist sphagnum, cover with plastic, and cut below the roots once they show."
+      ],
+      "expectations": "Cuttings usually root in 4 to 8 weeks. Ficus sap can irritate skin, so wear gloves."
+    },
+    {
+      "scientificName": "Dracaena fragrans",
+      "commonName": "Corn plant",
+      "aliases": [
+        "Mass cane"
+      ],
+      "method": "Stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut a 10 to 15 cm (4 to 6 inch) stem tip, or use sections of bare cane laid or stood in mix.",
+        "Remove lower leaves and let the cut end dry for a few hours.",
+        "Insert into moist, well-draining mix, or root in water.",
+        "Keep warm and humid in bright indirect light."
+      ],
+      "expectations": "Roots usually form in 3 to 8 weeks. Wear gloves with croton, whose sap can irritate skin."
+    },
+    {
+      "scientificName": "Dracaena marginata",
+      "commonName": "Madagascar dragon tree",
+      "aliases": [],
+      "method": "Stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut a 10 to 15 cm (4 to 6 inch) stem tip, or use sections of bare cane laid or stood in mix.",
+        "Remove lower leaves and let the cut end dry for a few hours.",
+        "Insert into moist, well-draining mix, or root in water.",
+        "Keep warm and humid in bright indirect light."
+      ],
+      "expectations": "Roots usually form in 3 to 8 weeks. Wear gloves with croton, whose sap can irritate skin."
+    },
+    {
+      "scientificName": "Cordyline fruticosa",
+      "commonName": "Ti plant",
+      "aliases": [
+        "Cordyline terminalis"
+      ],
+      "method": "Stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut a 10 to 15 cm (4 to 6 inch) stem tip, or use sections of bare cane laid or stood in mix.",
+        "Remove lower leaves and let the cut end dry for a few hours.",
+        "Insert into moist, well-draining mix, or root in water.",
+        "Keep warm and humid in bright indirect light."
+      ],
+      "expectations": "Roots usually form in 3 to 8 weeks. Wear gloves with croton, whose sap can irritate skin."
+    },
+    {
+      "scientificName": "Cordyline australis",
+      "commonName": "Cabbage tree",
+      "aliases": [],
+      "method": "Stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut a 10 to 15 cm (4 to 6 inch) stem tip, or use sections of bare cane laid or stood in mix.",
+        "Remove lower leaves and let the cut end dry for a few hours.",
+        "Insert into moist, well-draining mix, or root in water.",
+        "Keep warm and humid in bright indirect light."
+      ],
+      "expectations": "Roots usually form in 3 to 8 weeks. Wear gloves with croton, whose sap can irritate skin."
+    },
+    {
+      "scientificName": "Yucca elephantipes",
+      "commonName": "Spineless yucca",
+      "aliases": [
+        "Yucca gigantea",
+        "Soft-tip yucca"
+      ],
+      "method": "Offsets (pups) or division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Wait until offsets at the base are a good size with some roots of their own.",
+        "Separate them with a clean knife, or cut leaf sections for snake plants.",
+        "Let cut surfaces dry and callus for a day or two.",
+        "Plant in a gritty, free-draining mix and water sparingly."
+      ],
+      "expectations": "Offsets usually root in 3 to 6 weeks. Snake plant leaf cuttings can take 1 to 3 months."
+    },
+    {
+      "scientificName": "Agave americana",
+      "commonName": "Century plant",
+      "aliases": [],
+      "method": "Offsets (pups) or division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Wait until offsets at the base are a good size with some roots of their own.",
+        "Separate them with a clean knife, or cut leaf sections for snake plants.",
+        "Let cut surfaces dry and callus for a day or two.",
+        "Plant in a gritty, free-draining mix and water sparingly."
+      ],
+      "expectations": "Offsets usually root in 3 to 6 weeks. Snake plant leaf cuttings can take 1 to 3 months."
+    },
+    {
+      "scientificName": "Agave attenuata",
+      "commonName": "Foxtail agave",
+      "aliases": [],
+      "method": "Offsets (pups) or division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Wait until offsets at the base are a good size with some roots of their own.",
+        "Separate them with a clean knife, or cut leaf sections for snake plants.",
+        "Let cut surfaces dry and callus for a day or two.",
+        "Plant in a gritty, free-draining mix and water sparingly."
+      ],
+      "expectations": "Offsets usually root in 3 to 6 weeks. Snake plant leaf cuttings can take 1 to 3 months."
+    },
+    {
+      "scientificName": "Aloe vera",
+      "commonName": "Aloe vera",
+      "aliases": [],
+      "method": "Offsets (pups) or division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Wait until offsets at the base are a good size with some roots of their own.",
+        "Separate them with a clean knife, or cut leaf sections for snake plants.",
+        "Let cut surfaces dry and callus for a day or two.",
+        "Plant in a gritty, free-draining mix and water sparingly."
+      ],
+      "expectations": "Offsets usually root in 3 to 6 weeks. Snake plant leaf cuttings can take 1 to 3 months."
+    },
+    {
+      "scientificName": "Aloe arborescens",
+      "commonName": "Candelabra aloe",
+      "aliases": [],
+      "method": "Offsets (pups) or division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Wait until offsets at the base are a good size with some roots of their own.",
+        "Separate them with a clean knife, or cut leaf sections for snake plants.",
+        "Let cut surfaces dry and callus for a day or two.",
+        "Plant in a gritty, free-draining mix and water sparingly."
+      ],
+      "expectations": "Offsets usually root in 3 to 6 weeks. Snake plant leaf cuttings can take 1 to 3 months."
+    },
+    {
+      "scientificName": "Sansevieria trifasciata",
+      "commonName": "Snake plant",
+      "aliases": [
+        "Dracaena trifasciata",
+        "Mother-in-law's tongue"
+      ],
+      "method": "Offsets (pups) or division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Wait until offsets at the base are a good size with some roots of their own.",
+        "Separate them with a clean knife, or cut leaf sections for snake plants.",
+        "Let cut surfaces dry and callus for a day or two.",
+        "Plant in a gritty, free-draining mix and water sparingly."
+      ],
+      "expectations": "Offsets usually root in 3 to 6 weeks. Snake plant leaf cuttings can take 1 to 3 months."
+    },
+    {
+      "scientificName": "Dracaena trifasciata",
+      "commonName": "Snake plant",
+      "aliases": [
+        "Sansevieria trifasciata"
+      ],
+      "method": "Offsets (pups) or division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Wait until offsets at the base are a good size with some roots of their own.",
+        "Separate them with a clean knife, or cut leaf sections for snake plants.",
+        "Let cut surfaces dry and callus for a day or two.",
+        "Plant in a gritty, free-draining mix and water sparingly."
+      ],
+      "expectations": "Offsets usually root in 3 to 6 weeks. Snake plant leaf cuttings can take 1 to 3 months."
+    },
+    {
+      "scientificName": "Crassula ovata",
+      "commonName": "Jade plant",
+      "aliases": [],
+      "method": "Leaf or stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Twist off a healthy leaf, or cut a 5 to 10 cm (2 to 4 inch) stem tip.",
+        "Let the cut end dry and callus for 2 to 3 days.",
+        "Lay leaves on, or insert stems into, dry to barely moist gritty mix.",
+        "Mist lightly until roots and tiny plantlets form."
+      ],
+      "expectations": "Roots usually form in 2 to 6 weeks. Avoid overwatering, which causes rot."
+    },
+    {
+      "scientificName": "Echeveria elegans",
+      "commonName": "Mexican snowball",
+      "aliases": [
+        "Echeveria"
+      ],
+      "method": "Leaf or stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Twist off a healthy leaf, or cut a 5 to 10 cm (2 to 4 inch) stem tip.",
+        "Let the cut end dry and callus for 2 to 3 days.",
+        "Lay leaves on, or insert stems into, dry to barely moist gritty mix.",
+        "Mist lightly until roots and tiny plantlets form."
+      ],
+      "expectations": "Roots usually form in 2 to 6 weeks. Avoid overwatering, which causes rot."
+    },
+    {
+      "scientificName": "Sedum morganianum",
+      "commonName": "Burro's tail",
+      "aliases": [],
+      "method": "Leaf or stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Twist off a healthy leaf, or cut a 5 to 10 cm (2 to 4 inch) stem tip.",
+        "Let the cut end dry and callus for 2 to 3 days.",
+        "Lay leaves on, or insert stems into, dry to barely moist gritty mix.",
+        "Mist lightly until roots and tiny plantlets form."
+      ],
+      "expectations": "Roots usually form in 2 to 6 weeks. Avoid overwatering, which causes rot."
+    },
+    {
+      "scientificName": "Kalanchoe blossfeldiana",
+      "commonName": "Florist kalanchoe",
+      "aliases": [],
+      "method": "Leaf or stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Twist off a healthy leaf, or cut a 5 to 10 cm (2 to 4 inch) stem tip.",
+        "Let the cut end dry and callus for 2 to 3 days.",
+        "Lay leaves on, or insert stems into, dry to barely moist gritty mix.",
+        "Mist lightly until roots and tiny plantlets form."
+      ],
+      "expectations": "Roots usually form in 2 to 6 weeks. Avoid overwatering, which causes rot."
+    },
+    {
+      "scientificName": "Euphorbia milii",
+      "commonName": "Crown of thorns",
+      "aliases": [],
+      "method": "Stem cuttings or seed",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 8 to 12 cm (3 to 5 inch) stem cuttings and wear gloves, since the sap is irritating or toxic.",
+        "Rinse off the sap and let the cut end callus for several days.",
+        "Plant in a very free-draining mix and water sparingly.",
+        "Keep warm and bright."
+      ],
+      "expectations": "Rooting can take 4 to 10 weeks. Keep sap away from eyes, children, and pets."
+    },
+    {
+      "scientificName": "Adenium obesum",
+      "commonName": "Desert rose",
+      "aliases": [],
+      "method": "Stem cuttings or seed",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 8 to 12 cm (3 to 5 inch) stem cuttings and wear gloves, since the sap is irritating or toxic.",
+        "Rinse off the sap and let the cut end callus for several days.",
+        "Plant in a very free-draining mix and water sparingly.",
+        "Keep warm and bright."
+      ],
+      "expectations": "Rooting can take 4 to 10 weeks. Keep sap away from eyes, children, and pets."
+    },
+    {
+      "scientificName": "Pachypodium lamerei",
+      "commonName": "Madagascar palm",
+      "aliases": [],
+      "method": "Stem cuttings or seed",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 8 to 12 cm (3 to 5 inch) stem cuttings and wear gloves, since the sap is irritating or toxic.",
+        "Rinse off the sap and let the cut end callus for several days.",
+        "Plant in a very free-draining mix and water sparingly.",
+        "Keep warm and bright."
+      ],
+      "expectations": "Rooting can take 4 to 10 weeks. Keep sap away from eyes, children, and pets."
+    },
+    {
+      "scientificName": "Nephrolepis exaltata",
+      "commonName": "Boston fern",
+      "aliases": [
+        "Sword fern"
+      ],
+      "method": "Division, runners, or spores",
+      "bestSeason": "Spring",
+      "steps": [
+        "Divide clumps into sections, each with fronds and roots, or detach rooted plantlets from runners.",
+        "For staghorn ferns, separate pups from the base of the mother plant.",
+        "Replant in a moisture-retentive but airy mix, or mount staghorns on a board.",
+        "Keep humid and shaded until established."
+      ],
+      "expectations": "Divisions usually settle in within 3 to 6 weeks. Growing from spores is possible but slow and takes months."
+    },
+    {
+      "scientificName": "Nephrolepis cordifolia",
+      "commonName": "Tuberous sword fern",
+      "aliases": [],
+      "method": "Division, runners, or spores",
+      "bestSeason": "Spring",
+      "steps": [
+        "Divide clumps into sections, each with fronds and roots, or detach rooted plantlets from runners.",
+        "For staghorn ferns, separate pups from the base of the mother plant.",
+        "Replant in a moisture-retentive but airy mix, or mount staghorns on a board.",
+        "Keep humid and shaded until established."
+      ],
+      "expectations": "Divisions usually settle in within 3 to 6 weeks. Growing from spores is possible but slow and takes months."
+    },
+    {
+      "scientificName": "Platycerium bifurcatum",
+      "commonName": "Staghorn fern",
+      "aliases": [],
+      "method": "Division, runners, or spores",
+      "bestSeason": "Spring",
+      "steps": [
+        "Divide clumps into sections, each with fronds and roots, or detach rooted plantlets from runners.",
+        "For staghorn ferns, separate pups from the base of the mother plant.",
+        "Replant in a moisture-retentive but airy mix, or mount staghorns on a board.",
+        "Keep humid and shaded until established."
+      ],
+      "expectations": "Divisions usually settle in within 3 to 6 weeks. Growing from spores is possible but slow and takes months."
+    },
+    {
+      "scientificName": "Adiantum raddianum",
+      "commonName": "Maidenhair fern",
+      "aliases": [],
+      "method": "Division, runners, or spores",
+      "bestSeason": "Spring",
+      "steps": [
+        "Divide clumps into sections, each with fronds and roots, or detach rooted plantlets from runners.",
+        "For staghorn ferns, separate pups from the base of the mother plant.",
+        "Replant in a moisture-retentive but airy mix, or mount staghorns on a board.",
+        "Keep humid and shaded until established."
+      ],
+      "expectations": "Divisions usually settle in within 3 to 6 weeks. Growing from spores is possible but slow and takes months."
+    },
+    {
+      "scientificName": "Asplenium nidus",
+      "commonName": "Bird's nest fern",
+      "aliases": [],
+      "method": "Division, runners, or spores",
+      "bestSeason": "Spring",
+      "steps": [
+        "Divide clumps into sections, each with fronds and roots, or detach rooted plantlets from runners.",
+        "For staghorn ferns, separate pups from the base of the mother plant.",
+        "Replant in a moisture-retentive but airy mix, or mount staghorns on a board.",
+        "Keep humid and shaded until established."
+      ],
+      "expectations": "Divisions usually settle in within 3 to 6 weeks. Growing from spores is possible but slow and takes months."
+    },
+    {
+      "scientificName": "Rumohra adiantiformis",
+      "commonName": "Leatherleaf fern",
+      "aliases": [],
+      "method": "Division, runners, or spores",
+      "bestSeason": "Spring",
+      "steps": [
+        "Divide clumps into sections, each with fronds and roots, or detach rooted plantlets from runners.",
+        "For staghorn ferns, separate pups from the base of the mother plant.",
+        "Replant in a moisture-retentive but airy mix, or mount staghorns on a board.",
+        "Keep humid and shaded until established."
+      ],
+      "expectations": "Divisions usually settle in within 3 to 6 weeks. Growing from spores is possible but slow and takes months."
+    },
+    {
+      "scientificName": "Phalaenopsis amabilis",
+      "commonName": "Moth orchid",
+      "aliases": [
+        "Phalaenopsis"
+      ],
+      "method": "Keikis (plantlets on flower spikes)",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Look for a keiki forming on a flower spike node.",
+        "Wait until it has two or three leaves and roots about 5 cm (2 inches) long.",
+        "Cut it from the spike with a clean blade and pot it in orchid bark."
+      ],
+      "expectations": "Keikis do not always form. When they do, they may flower in 2 to 3 years."
+    },
+    {
+      "scientificName": "Phalaenopsis",
+      "commonName": "Moth orchid",
+      "aliases": [],
+      "method": "Keikis (plantlets on flower spikes)",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Look for a keiki forming on a flower spike node.",
+        "Wait until it has two or three leaves and roots about 5 cm (2 inches) long.",
+        "Cut it from the spike with a clean blade and pot it in orchid bark."
+      ],
+      "expectations": "Keikis do not always form. When they do, they may flower in 2 to 3 years."
+    },
+    {
+      "scientificName": "Cattleya labiata",
+      "commonName": "Cattleya orchid",
+      "aliases": [
+        "Cattleya"
+      ],
+      "method": "Division of pseudobulbs",
+      "bestSeason": "Spring, as new growth starts",
+      "steps": [
+        "Unpot the orchid and gently remove old bark.",
+        "Divide the rhizome with a clean blade so each division has at least three or four healthy pseudobulbs and some roots.",
+        "Pot each division in fresh orchid bark and stake if needed.",
+        "Keep shaded and lightly watered until new roots grow."
+      ],
+      "expectations": "Divisions usually re-establish within a season and may skip a bloom cycle."
+    },
+    {
+      "scientificName": "Dendrobium nobile",
+      "commonName": "Noble dendrobium",
+      "aliases": [
+        "Dendrobium"
+      ],
+      "method": "Division of pseudobulbs",
+      "bestSeason": "Spring, as new growth starts",
+      "steps": [
+        "Unpot the orchid and gently remove old bark.",
+        "Divide the rhizome with a clean blade so each division has at least three or four healthy pseudobulbs and some roots.",
+        "Pot each division in fresh orchid bark and stake if needed.",
+        "Keep shaded and lightly watered until new roots grow."
+      ],
+      "expectations": "Divisions usually re-establish within a season and may skip a bloom cycle."
+    },
+    {
+      "scientificName": "Vanda coerulea",
+      "commonName": "Blue vanda",
+      "aliases": [
+        "Vanda"
+      ],
+      "method": "Offsets or top cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Separate rooted offsets from the base when they are a good size.",
+        "Or cut the top of a tall plant that has aerial roots, leaving rooted growth below.",
+        "Mount or basket the new plant and keep humid."
+      ],
+      "expectations": "New plants establish over several months."
+    },
+    {
+      "scientificName": "Oncidium sphacelatum",
+      "commonName": "Oncidium orchid",
+      "aliases": [
+        "Dancing lady orchid"
+      ],
+      "method": "Division of pseudobulbs",
+      "bestSeason": "Spring, as new growth starts",
+      "steps": [
+        "Unpot the orchid and gently remove old bark.",
+        "Divide the rhizome with a clean blade so each division has at least three or four healthy pseudobulbs and some roots.",
+        "Pot each division in fresh orchid bark and stake if needed.",
+        "Keep shaded and lightly watered until new roots grow."
+      ],
+      "expectations": "Divisions usually re-establish within a season and may skip a bloom cycle."
+    },
+    {
+      "scientificName": "Encyclia tampensis",
+      "commonName": "Butterfly orchid",
+      "aliases": [],
+      "method": "Division of pseudobulbs",
+      "bestSeason": "Spring, as new growth starts",
+      "steps": [
+        "Unpot the orchid and gently remove old bark.",
+        "Divide the rhizome with a clean blade so each division has at least three or four healthy pseudobulbs and some roots.",
+        "Pot each division in fresh orchid bark and stake if needed.",
+        "Keep shaded and lightly watered until new roots grow."
+      ],
+      "expectations": "Divisions usually re-establish within a season and may skip a bloom cycle."
+    },
+    {
+      "scientificName": "Ocimum basilicum",
+      "commonName": "Basil",
+      "aliases": [
+        "Sweet basil"
+      ],
+      "method": "Seed (basil and tomato also root from cuttings)",
+      "bestSeason": "Spring, after frost danger passes",
+      "steps": [
+        "Sow seeds in a warm, moist seed-starting mix at the depth suggested on the packet.",
+        "Keep warm and evenly moist until seedlings emerge.",
+        "Transplant once seedlings have a few true leaves.",
+        "For basil or tomato, stem cuttings can also be rooted in water or moist mix."
+      ],
+      "expectations": "Most seeds sprout in 5 to 14 days. Parsley and peppers can be slower."
+    },
+    {
+      "scientificName": "Salvia rosmarinus",
+      "commonName": "Rosemary",
+      "aliases": [
+        "Rosmarinus officinalis"
+      ],
+      "method": "Stem cuttings or division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 10 cm (3 to 4 inch) softwood tip cuttings and strip the lower leaves.",
+        "Root in water or moist, free-draining mix.",
+        "For mint, chives, and lemongrass, divide established clumps instead, keeping roots on each piece.",
+        "Keep moist and out of harsh sun until established."
+      ],
+      "expectations": "Cuttings usually root in 2 to 4 weeks, and divisions settle in quickly."
+    },
+    {
+      "scientificName": "Mentha spicata",
+      "commonName": "Spearmint",
+      "aliases": [
+        "Mint"
+      ],
+      "method": "Stem cuttings or division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 10 cm (3 to 4 inch) softwood tip cuttings and strip the lower leaves.",
+        "Root in water or moist, free-draining mix.",
+        "For mint, chives, and lemongrass, divide established clumps instead, keeping roots on each piece.",
+        "Keep moist and out of harsh sun until established."
+      ],
+      "expectations": "Cuttings usually root in 2 to 4 weeks, and divisions settle in quickly."
+    },
+    {
+      "scientificName": "Mentha × piperita",
+      "commonName": "Peppermint",
+      "aliases": [
+        "Mentha piperita"
+      ],
+      "method": "Stem cuttings or division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 10 cm (3 to 4 inch) softwood tip cuttings and strip the lower leaves.",
+        "Root in water or moist, free-draining mix.",
+        "For mint, chives, and lemongrass, divide established clumps instead, keeping roots on each piece.",
+        "Keep moist and out of harsh sun until established."
+      ],
+      "expectations": "Cuttings usually root in 2 to 4 weeks, and divisions settle in quickly."
+    },
+    {
+      "scientificName": "Thymus vulgaris",
+      "commonName": "Thyme",
+      "aliases": [],
+      "method": "Stem cuttings or division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 10 cm (3 to 4 inch) softwood tip cuttings and strip the lower leaves.",
+        "Root in water or moist, free-draining mix.",
+        "For mint, chives, and lemongrass, divide established clumps instead, keeping roots on each piece.",
+        "Keep moist and out of harsh sun until established."
+      ],
+      "expectations": "Cuttings usually root in 2 to 4 weeks, and divisions settle in quickly."
+    },
+    {
+      "scientificName": "Origanum vulgare",
+      "commonName": "Oregano",
+      "aliases": [],
+      "method": "Stem cuttings or division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 10 cm (3 to 4 inch) softwood tip cuttings and strip the lower leaves.",
+        "Root in water or moist, free-draining mix.",
+        "For mint, chives, and lemongrass, divide established clumps instead, keeping roots on each piece.",
+        "Keep moist and out of harsh sun until established."
+      ],
+      "expectations": "Cuttings usually root in 2 to 4 weeks, and divisions settle in quickly."
+    },
+    {
+      "scientificName": "Petroselinum crispum",
+      "commonName": "Parsley",
+      "aliases": [],
+      "method": "Seed (basil and tomato also root from cuttings)",
+      "bestSeason": "Spring, after frost danger passes",
+      "steps": [
+        "Sow seeds in a warm, moist seed-starting mix at the depth suggested on the packet.",
+        "Keep warm and evenly moist until seedlings emerge.",
+        "Transplant once seedlings have a few true leaves.",
+        "For basil or tomato, stem cuttings can also be rooted in water or moist mix."
+      ],
+      "expectations": "Most seeds sprout in 5 to 14 days. Parsley and peppers can be slower."
+    },
+    {
+      "scientificName": "Coriandrum sativum",
+      "commonName": "Cilantro",
+      "aliases": [
+        "Coriander"
+      ],
+      "method": "Seed (basil and tomato also root from cuttings)",
+      "bestSeason": "Spring, after frost danger passes",
+      "steps": [
+        "Sow seeds in a warm, moist seed-starting mix at the depth suggested on the packet.",
+        "Keep warm and evenly moist until seedlings emerge.",
+        "Transplant once seedlings have a few true leaves.",
+        "For basil or tomato, stem cuttings can also be rooted in water or moist mix."
+      ],
+      "expectations": "Most seeds sprout in 5 to 14 days. Parsley and peppers can be slower."
+    },
+    {
+      "scientificName": "Allium schoenoprasum",
+      "commonName": "Chives",
+      "aliases": [],
+      "method": "Stem cuttings or division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 10 cm (3 to 4 inch) softwood tip cuttings and strip the lower leaves.",
+        "Root in water or moist, free-draining mix.",
+        "For mint, chives, and lemongrass, divide established clumps instead, keeping roots on each piece.",
+        "Keep moist and out of harsh sun until established."
+      ],
+      "expectations": "Cuttings usually root in 2 to 4 weeks, and divisions settle in quickly."
+    },
+    {
+      "scientificName": "Cymbopogon citratus",
+      "commonName": "Lemongrass",
+      "aliases": [],
+      "method": "Stem cuttings or division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 10 cm (3 to 4 inch) softwood tip cuttings and strip the lower leaves.",
+        "Root in water or moist, free-draining mix.",
+        "For mint, chives, and lemongrass, divide established clumps instead, keeping roots on each piece.",
+        "Keep moist and out of harsh sun until established."
+      ],
+      "expectations": "Cuttings usually root in 2 to 4 weeks, and divisions settle in quickly."
+    },
+    {
+      "scientificName": "Aloe",
+      "commonName": "Aloe",
+      "aliases": [],
+      "method": "Offsets (pups) or division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Wait until offsets at the base are a good size with some roots of their own.",
+        "Separate them with a clean knife, or cut leaf sections for snake plants.",
+        "Let cut surfaces dry and callus for a day or two.",
+        "Plant in a gritty, free-draining mix and water sparingly."
+      ],
+      "expectations": "Offsets usually root in 3 to 6 weeks. Snake plant leaf cuttings can take 1 to 3 months."
+    },
+    {
+      "scientificName": "Zamioculcas zamiifolia",
+      "commonName": "ZZ plant",
+      "aliases": [],
+      "method": "Division or leaf cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Divide the rhizomes when repotting, keeping roots on each piece.",
+        "Or cut healthy leaflets and insert the base into moist mix.",
+        "Water sparingly."
+      ],
+      "expectations": "Divisions establish in weeks. Leaf cuttings are slow and can take several months to form rhizomes."
+    },
+    {
+      "scientificName": "Spathiphyllum wallisii",
+      "commonName": "Peace lily",
+      "aliases": [],
+      "method": "Division of clumps",
+      "bestSeason": "Spring",
+      "steps": [
+        "Remove the plant from its pot or lift the clump.",
+        "Gently pull or cut it into sections, each with leaves and healthy roots.",
+        "Replant in fresh mix at the same depth and water well.",
+        "Keep shaded and humid until new growth appears."
+      ],
+      "expectations": "Divisions usually settle in within 3 to 6 weeks."
+    },
+    {
+      "scientificName": "Anthurium andraeanum",
+      "commonName": "Anthurium",
+      "aliases": [
+        "Flamingo flower"
+      ],
+      "method": "Division or stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Separate rooted offsets or divide the plant when repotting.",
+        "Or take stem sections with a node and aerial roots.",
+        "Pot in a chunky, airy mix and keep warm and humid."
+      ],
+      "expectations": "Divisions establish in a few weeks. Stem cuttings may take 1 to 3 months."
+    },
+    {
+      "scientificName": "Calathea orbifolia",
+      "commonName": "Calathea",
+      "aliases": [
+        "Goeppertia orbifolia"
+      ],
+      "method": "Division of clumps",
+      "bestSeason": "Spring",
+      "steps": [
+        "Remove the plant from its pot or lift the clump.",
+        "Gently pull or cut it into sections, each with leaves and healthy roots.",
+        "Replant in fresh mix at the same depth and water well.",
+        "Keep shaded and humid until new growth appears."
+      ],
+      "expectations": "Divisions usually settle in within 3 to 6 weeks."
+    },
+    {
+      "scientificName": "Alocasia amazonica",
+      "commonName": "African mask plant",
+      "aliases": [
+        "Alocasia Polly"
+      ],
+      "method": "Division of tubers or offsets",
+      "bestSeason": "Spring",
+      "steps": [
+        "Lift the plant or unpot it as growth resumes.",
+        "Separate offsets or cut the tuber into pieces, each with a growing bud.",
+        "Let cut surfaces dry for a day, then plant in rich, moist, well-draining mix.",
+        "Keep warm and evenly moist."
+      ],
+      "expectations": "New leaves usually appear in 3 to 8 weeks. Wear gloves, since the sap can irritate skin."
+    },
+    {
+      "scientificName": "Colocasia esculenta",
+      "commonName": "Elephant ear",
+      "aliases": [
+        "Taro"
+      ],
+      "method": "Division of tubers or offsets",
+      "bestSeason": "Spring",
+      "steps": [
+        "Lift the plant or unpot it as growth resumes.",
+        "Separate offsets or cut the tuber into pieces, each with a growing bud.",
+        "Let cut surfaces dry for a day, then plant in rich, moist, well-draining mix.",
+        "Keep warm and evenly moist."
+      ],
+      "expectations": "New leaves usually appear in 3 to 8 weeks. Wear gloves, since the sap can irritate skin."
+    },
+    {
+      "scientificName": "Alocasia macrorrhizos",
+      "commonName": "Giant taro",
+      "aliases": [],
+      "method": "Division of tubers or offsets",
+      "bestSeason": "Spring",
+      "steps": [
+        "Lift the plant or unpot it as growth resumes.",
+        "Separate offsets or cut the tuber into pieces, each with a growing bud.",
+        "Let cut surfaces dry for a day, then plant in rich, moist, well-draining mix.",
+        "Keep warm and evenly moist."
+      ],
+      "expectations": "New leaves usually appear in 3 to 8 weeks. Wear gloves, since the sap can irritate skin."
+    },
+    {
+      "scientificName": "Xanthosoma sagittifolium",
+      "commonName": "Arrowleaf elephant ear",
+      "aliases": [],
+      "method": "Division of tubers or offsets",
+      "bestSeason": "Spring",
+      "steps": [
+        "Lift the plant or unpot it as growth resumes.",
+        "Separate offsets or cut the tuber into pieces, each with a growing bud.",
+        "Let cut surfaces dry for a day, then plant in rich, moist, well-draining mix.",
+        "Keep warm and evenly moist."
+      ],
+      "expectations": "New leaves usually appear in 3 to 8 weeks. Wear gloves, since the sap can irritate skin."
+    },
+    {
+      "scientificName": "Canna indica",
+      "commonName": "Canna lily",
+      "aliases": [
+        "Canna"
+      ],
+      "method": "Division of rhizomes",
+      "bestSeason": "Spring",
+      "steps": [
+        "Lift the clump or remove it from its pot.",
+        "Cut or pull the rhizomes into sections, each with at least one or two healthy shoots or buds and some roots.",
+        "Replant at the same depth in fresh, rich, well-draining soil.",
+        "Water well and keep warm."
+      ],
+      "expectations": "Divisions usually establish within a few weeks. Flowering may pause for a season after dividing."
+    },
+    {
+      "scientificName": "Hedychium coronarium",
+      "commonName": "White ginger lily",
+      "aliases": [
+        "Butterfly ginger"
+      ],
+      "method": "Division of rhizomes",
+      "bestSeason": "Spring",
+      "steps": [
+        "Lift the clump or remove it from its pot.",
+        "Cut or pull the rhizomes into sections, each with at least one or two healthy shoots or buds and some roots.",
+        "Replant at the same depth in fresh, rich, well-draining soil.",
+        "Water well and keep warm."
+      ],
+      "expectations": "Divisions usually establish within a few weeks. Flowering may pause for a season after dividing."
+    },
+    {
+      "scientificName": "Crinum americanum",
+      "commonName": "Swamp lily",
+      "aliases": [
+        "String lily"
+      ],
+      "method": "Division of clumps or offsets",
+      "bestSeason": "Spring or after flowering",
+      "steps": [
+        "Lift the clump carefully.",
+        "Separate offsets or divide the clump, keeping roots and bulbs or rhizomes intact.",
+        "Replant at the same depth and water well."
+      ],
+      "expectations": "Divisions usually settle in within a few weeks. Crinum and spider lily bulbs resent disturbance, so divide only every few years."
+    },
+    {
+      "scientificName": "Hymenocallis latifolia",
+      "commonName": "Mangrove spider lily",
+      "aliases": [
+        "Perfumed spider lily"
+      ],
+      "method": "Division of clumps or offsets",
+      "bestSeason": "Spring or after flowering",
+      "steps": [
+        "Lift the clump carefully.",
+        "Separate offsets or divide the clump, keeping roots and bulbs or rhizomes intact.",
+        "Replant at the same depth and water well."
+      ],
+      "expectations": "Divisions usually settle in within a few weeks. Crinum and spider lily bulbs resent disturbance, so divide only every few years."
+    },
+    {
+      "scientificName": "Agapanthus africanus",
+      "commonName": "Lily of the Nile",
+      "aliases": [],
+      "method": "Division of clumps or offsets",
+      "bestSeason": "Spring or after flowering",
+      "steps": [
+        "Lift the clump carefully.",
+        "Separate offsets or divide the clump, keeping roots and bulbs or rhizomes intact.",
+        "Replant at the same depth and water well."
+      ],
+      "expectations": "Divisions usually settle in within a few weeks. Crinum and spider lily bulbs resent disturbance, so divide only every few years."
+    },
+    {
+      "scientificName": "Dietes iridioides",
+      "commonName": "African iris",
+      "aliases": [
+        "Fortnight lily"
+      ],
+      "method": "Division of clumps or offsets",
+      "bestSeason": "Spring or after flowering",
+      "steps": [
+        "Lift the clump carefully.",
+        "Separate offsets or divide the clump, keeping roots and bulbs or rhizomes intact.",
+        "Replant at the same depth and water well."
+      ],
+      "expectations": "Divisions usually settle in within a few weeks. Crinum and spider lily bulbs resent disturbance, so divide only every few years."
+    },
+    {
+      "scientificName": "Tulbaghia violacea",
+      "commonName": "Society garlic",
+      "aliases": [],
+      "method": "Division of clumps or offsets",
+      "bestSeason": "Spring or after flowering",
+      "steps": [
+        "Lift the clump carefully.",
+        "Separate offsets or divide the clump, keeping roots and bulbs or rhizomes intact.",
+        "Replant at the same depth and water well."
+      ],
+      "expectations": "Divisions usually settle in within a few weeks. Crinum and spider lily bulbs resent disturbance, so divide only every few years."
+    },
+    {
+      "scientificName": "Russelia equisetiformis",
+      "commonName": "Firecracker plant",
+      "aliases": [],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Cuphea hyssopifolia",
+      "commonName": "Mexican heather",
+      "aliases": [
+        "False heather"
+      ],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Catharanthus roseus",
+      "commonName": "Madagascar periwinkle",
+      "aliases": [
+        "Vinca"
+      ],
+      "method": "Softwood or semi-hardwood cuttings, or seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 12 cm (3 to 5 inch) tip cuttings from non-flowering stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, free-draining mix and keep humid and warm.",
+        "Alternatively, sow fresh seed in spring in a warm spot."
+      ],
+      "expectations": "Cuttings usually root in 2 to 6 weeks. Seedlings vary and may take a season to flower."
+    },
+    {
+      "scientificName": "Impatiens walleriana",
+      "commonName": "Impatiens",
+      "aliases": [
+        "Busy Lizzie"
+      ],
+      "method": "Softwood or semi-hardwood cuttings, or seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 12 cm (3 to 5 inch) tip cuttings from non-flowering stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, free-draining mix and keep humid and warm.",
+        "Alternatively, sow fresh seed in spring in a warm spot."
+      ],
+      "expectations": "Cuttings usually root in 2 to 6 weeks. Seedlings vary and may take a season to flower."
+    },
+    {
+      "scientificName": "Begonia cucullata",
+      "commonName": "Wax begonia",
+      "aliases": [
+        "Begonia semperflorens"
+      ],
+      "method": "Softwood or semi-hardwood cuttings, or seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 12 cm (3 to 5 inch) tip cuttings from non-flowering stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, free-draining mix and keep humid and warm.",
+        "Alternatively, sow fresh seed in spring in a warm spot."
+      ],
+      "expectations": "Cuttings usually root in 2 to 6 weeks. Seedlings vary and may take a season to flower."
+    },
+    {
+      "scientificName": "Begonia maculata",
+      "commonName": "Polka dot begonia",
+      "aliases": [],
+      "method": "Stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut 8 to 10 cm (3 to 4 inch) stem tips just below a node.",
+        "Remove the lower leaves.",
+        "Root in water or moist potting mix.",
+        "Keep warm and in bright indirect light."
+      ],
+      "expectations": "Roots usually form in 1 to 3 weeks."
+    },
+    {
+      "scientificName": "Coleus scutellarioides",
+      "commonName": "Coleus",
+      "aliases": [
+        "Plectranthus scutellarioides"
+      ],
+      "method": "Stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut 8 to 10 cm (3 to 4 inch) stem tips just below a node.",
+        "Remove the lower leaves.",
+        "Root in water or moist potting mix.",
+        "Keep warm and in bright indirect light."
+      ],
+      "expectations": "Roots usually form in 1 to 3 weeks."
+    },
+    {
+      "scientificName": "Plectranthus scutellarioides",
+      "commonName": "Coleus",
+      "aliases": [
+        "Coleus scutellarioides"
+      ],
+      "method": "Stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut 8 to 10 cm (3 to 4 inch) stem tips just below a node.",
+        "Remove the lower leaves.",
+        "Root in water or moist potting mix.",
+        "Keep warm and in bright indirect light."
+      ],
+      "expectations": "Roots usually form in 1 to 3 weeks."
+    },
+    {
+      "scientificName": "Tradescantia zebrina",
+      "commonName": "Wandering jew",
+      "aliases": [
+        "Inch plant"
+      ],
+      "method": "Stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut 8 to 10 cm (3 to 4 inch) stem tips just below a node.",
+        "Remove the lower leaves.",
+        "Root in water or moist potting mix.",
+        "Keep warm and in bright indirect light."
+      ],
+      "expectations": "Roots usually form in 1 to 3 weeks."
+    },
+    {
+      "scientificName": "Tradescantia pallida",
+      "commonName": "Purple heart",
+      "aliases": [],
+      "method": "Stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut 8 to 10 cm (3 to 4 inch) stem tips just below a node.",
+        "Remove the lower leaves.",
+        "Root in water or moist potting mix.",
+        "Keep warm and in bright indirect light."
+      ],
+      "expectations": "Roots usually form in 1 to 3 weeks."
+    },
+    {
+      "scientificName": "Portulaca grandiflora",
+      "commonName": "Moss rose",
+      "aliases": [],
+      "method": "Seed or stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Sow seeds on the surface of free-draining mix in a warm, sunny spot.",
+        "Or root short stem cuttings in barely moist, gritty mix.",
+        "Water lightly."
+      ],
+      "expectations": "Seeds sprout in 1 to 2 weeks, and cuttings root in 1 to 3 weeks."
+    },
+    {
+      "scientificName": "Portulacaria afra",
+      "commonName": "Elephant bush",
+      "aliases": [],
+      "method": "Leaf or stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Twist off a healthy leaf, or cut a 5 to 10 cm (2 to 4 inch) stem tip.",
+        "Let the cut end dry and callus for 2 to 3 days.",
+        "Lay leaves on, or insert stems into, dry to barely moist gritty mix.",
+        "Mist lightly until roots and tiny plantlets form."
+      ],
+      "expectations": "Roots usually form in 2 to 6 weeks. Avoid overwatering, which causes rot."
+    },
+    {
+      "scientificName": "Aptenia cordifolia",
+      "commonName": "Baby sun rose",
+      "aliases": [],
+      "method": "Leaf or stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Twist off a healthy leaf, or cut a 5 to 10 cm (2 to 4 inch) stem tip.",
+        "Let the cut end dry and callus for 2 to 3 days.",
+        "Lay leaves on, or insert stems into, dry to barely moist gritty mix.",
+        "Mist lightly until roots and tiny plantlets form."
+      ],
+      "expectations": "Roots usually form in 2 to 6 weeks. Avoid overwatering, which causes rot."
+    },
+    {
+      "scientificName": "Carissa macrocarpa",
+      "commonName": "Natal plum",
+      "aliases": [],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Podocarpus macrophyllus",
+      "commonName": "Podocarpus",
+      "aliases": [
+        "Yew pine"
+      ],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Viburnum odoratissimum",
+      "commonName": "Sweet viburnum",
+      "aliases": [],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Ligustrum japonicum",
+      "commonName": "Japanese privet",
+      "aliases": [],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Ilex vomitoria",
+      "commonName": "Yaupon holly",
+      "aliases": [],
+      "method": "Softwood or semi-hardwood cuttings, or seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 12 cm (3 to 5 inch) tip cuttings from non-flowering stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, free-draining mix and keep humid and warm.",
+        "Alternatively, sow fresh seed in spring in a warm spot."
+      ],
+      "expectations": "Cuttings usually root in 2 to 6 weeks. Seedlings vary and may take a season to flower."
+    },
+    {
+      "scientificName": "Myrcianthes fragrans",
+      "commonName": "Simpson's stopper",
+      "aliases": [],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Psychotria nervosa",
+      "commonName": "Wild coffee",
+      "aliases": [],
+      "method": "Softwood or semi-hardwood cuttings, or seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 12 cm (3 to 5 inch) tip cuttings from non-flowering stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, free-draining mix and keep humid and warm.",
+        "Alternatively, sow fresh seed in spring in a warm spot."
+      ],
+      "expectations": "Cuttings usually root in 2 to 6 weeks. Seedlings vary and may take a season to flower."
+    },
+    {
+      "scientificName": "Callicarpa americana",
+      "commonName": "American beautyberry",
+      "aliases": [],
+      "method": "Softwood or semi-hardwood cuttings, or seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 8 to 12 cm (3 to 5 inch) tip cuttings from non-flowering stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, free-draining mix and keep humid and warm.",
+        "Alternatively, sow fresh seed in spring in a warm spot."
+      ],
+      "expectations": "Cuttings usually root in 2 to 6 weeks. Seedlings vary and may take a season to flower."
+    },
+    {
+      "scientificName": "Zamia integrifolia",
+      "commonName": "Coontie",
+      "aliases": [
+        "arrowroot"
+      ],
+      "method": "Offsets (pups) or seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Remove offsets from the base of the trunk with a clean knife.",
+        "Let the cut surface dry for several days.",
+        "Plant in a gritty, free-draining mix and water sparingly.",
+        "Fresh seed can also be sown, but it is slow."
+      ],
+      "expectations": "Offsets may take several months to root. Seeds can take 3 to 12 months to germinate."
+    },
+    {
+      "scientificName": "Cycas revoluta",
+      "commonName": "Sago palm",
+      "aliases": [],
+      "method": "Offsets (pups) or seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Remove offsets from the base of the trunk with a clean knife.",
+        "Let the cut surface dry for several days.",
+        "Plant in a gritty, free-draining mix and water sparingly.",
+        "Fresh seed can also be sown, but it is slow."
+      ],
+      "expectations": "Offsets may take several months to root. Seeds can take 3 to 12 months to germinate."
+    },
+    {
+      "scientificName": "Dioon edule",
+      "commonName": "Chestnut dioon",
+      "aliases": [],
+      "method": "Offsets (pups) or seed",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Remove offsets from the base of the trunk with a clean knife.",
+        "Let the cut surface dry for several days.",
+        "Plant in a gritty, free-draining mix and water sparingly.",
+        "Fresh seed can also be sown, but it is slow."
+      ],
+      "expectations": "Offsets may take several months to root. Seeds can take 3 to 12 months to germinate."
+    },
+    {
+      "scientificName": "Beaucarnea recurvata",
+      "commonName": "Ponytail palm",
+      "aliases": [],
+      "method": "Offsets (pups) or division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Wait until offsets at the base are a good size with some roots of their own.",
+        "Separate them with a clean knife, or cut leaf sections for snake plants.",
+        "Let cut surfaces dry and callus for a day or two.",
+        "Plant in a gritty, free-draining mix and water sparingly."
+      ],
+      "expectations": "Offsets usually root in 3 to 6 weeks. Snake plant leaf cuttings can take 1 to 3 months."
+    },
+    {
+      "scientificName": "Yucca filamentosa",
+      "commonName": "Adam's needle",
+      "aliases": [],
+      "method": "Offsets (pups) or division",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Wait until offsets at the base are a good size with some roots of their own.",
+        "Separate them with a clean knife, or cut leaf sections for snake plants.",
+        "Let cut surfaces dry and callus for a day or two.",
+        "Plant in a gritty, free-draining mix and water sparingly."
+      ],
+      "expectations": "Offsets usually root in 3 to 6 weeks. Snake plant leaf cuttings can take 1 to 3 months."
+    },
+    {
+      "scientificName": "Muhlenbergia capillaris",
+      "commonName": "Muhly grass",
+      "aliases": [
+        "Pink muhly"
+      ],
+      "method": "Division or seed",
+      "bestSeason": "Spring",
+      "steps": [
+        "Lift the clump and cut it into sections with a sharp spade, each with roots and shoots.",
+        "Replant at the same depth and water well.",
+        "Or sow seed in spring."
+      ],
+      "expectations": "Divisions usually establish within a few weeks."
+    },
+    {
+      "scientificName": "Tripsacum floridanum",
+      "commonName": "Dwarf gama grass",
+      "aliases": [
+        "dwarf gama grass"
+      ],
+      "method": "Division or seed",
+      "bestSeason": "Spring",
+      "steps": [
+        "Lift the clump and cut it into sections with a sharp spade, each with roots and shoots.",
+        "Replant at the same depth and water well.",
+        "Or sow seed in spring."
+      ],
+      "expectations": "Divisions usually establish within a few weeks."
+    },
+    {
+      "scientificName": "Spartina bakeri",
+      "commonName": "Sand cordgrass",
+      "aliases": [],
+      "method": "Division or seed",
+      "bestSeason": "Spring",
+      "steps": [
+        "Lift the clump and cut it into sections with a sharp spade, each with roots and shoots.",
+        "Replant at the same depth and water well.",
+        "Or sow seed in spring."
+      ],
+      "expectations": "Divisions usually establish within a few weeks."
+    },
+    {
+      "scientificName": "Liriope muscari",
+      "commonName": "Lilyturf",
+      "aliases": [
+        "Monkey grass"
+      ],
+      "method": "Division of clumps",
+      "bestSeason": "Spring",
+      "steps": [
+        "Remove the plant from its pot or lift the clump.",
+        "Gently pull or cut it into sections, each with leaves and healthy roots.",
+        "Replant in fresh mix at the same depth and water well.",
+        "Keep shaded and humid until new growth appears."
+      ],
+      "expectations": "Divisions usually settle in within 3 to 6 weeks."
+    },
+    {
+      "scientificName": "Ophiopogon japonicus",
+      "commonName": "Mondo grass",
+      "aliases": [],
+      "method": "Division of clumps",
+      "bestSeason": "Spring",
+      "steps": [
+        "Remove the plant from its pot or lift the clump.",
+        "Gently pull or cut it into sections, each with leaves and healthy roots.",
+        "Replant in fresh mix at the same depth and water well.",
+        "Keep shaded and humid until new growth appears."
+      ],
+      "expectations": "Divisions usually settle in within 3 to 6 weeks."
+    },
+    {
+      "scientificName": "Aspidistra elatior",
+      "commonName": "Cast iron plant",
+      "aliases": [],
+      "method": "Division of clumps",
+      "bestSeason": "Spring",
+      "steps": [
+        "Remove the plant from its pot or lift the clump.",
+        "Gently pull or cut it into sections, each with leaves and healthy roots.",
+        "Replant in fresh mix at the same depth and water well.",
+        "Keep shaded and humid until new growth appears."
+      ],
+      "expectations": "Divisions usually settle in within 3 to 6 weeks."
+    },
+    {
+      "scientificName": "Zingiber officinale",
+      "commonName": "Culinary ginger",
+      "aliases": [],
+      "method": "Division of rhizomes",
+      "bestSeason": "Spring",
+      "steps": [
+        "Lift the clump or remove it from its pot.",
+        "Cut or pull the rhizomes into sections, each with at least one or two healthy shoots or buds and some roots.",
+        "Replant at the same depth in fresh, rich, well-draining soil.",
+        "Water well and keep warm."
+      ],
+      "expectations": "Divisions usually establish within a few weeks. Flowering may pause for a season after dividing."
+    },
+    {
+      "scientificName": "Curcuma longa",
+      "commonName": "Turmeric",
+      "aliases": [],
+      "method": "Division of rhizomes",
+      "bestSeason": "Spring",
+      "steps": [
+        "Lift the clump or remove it from its pot.",
+        "Cut or pull the rhizomes into sections, each with at least one or two healthy shoots or buds and some roots.",
+        "Replant at the same depth in fresh, rich, well-draining soil.",
+        "Water well and keep warm."
+      ],
+      "expectations": "Divisions usually establish within a few weeks. Flowering may pause for a season after dividing."
+    },
+    {
+      "scientificName": "Capsicum annuum",
+      "commonName": "Pepper",
+      "aliases": [
+        "Bell pepper",
+        "Chili pepper"
+      ],
+      "method": "Seed (basil and tomato also root from cuttings)",
+      "bestSeason": "Spring, after frost danger passes",
+      "steps": [
+        "Sow seeds in a warm, moist seed-starting mix at the depth suggested on the packet.",
+        "Keep warm and evenly moist until seedlings emerge.",
+        "Transplant once seedlings have a few true leaves.",
+        "For basil or tomato, stem cuttings can also be rooted in water or moist mix."
+      ],
+      "expectations": "Most seeds sprout in 5 to 14 days. Parsley and peppers can be slower."
+    },
+    {
+      "scientificName": "Solanum lycopersicum",
+      "commonName": "Tomato",
+      "aliases": [],
+      "method": "Seed (basil and tomato also root from cuttings)",
+      "bestSeason": "Spring, after frost danger passes",
+      "steps": [
+        "Sow seeds in a warm, moist seed-starting mix at the depth suggested on the packet.",
+        "Keep warm and evenly moist until seedlings emerge.",
+        "Transplant once seedlings have a few true leaves.",
+        "For basil or tomato, stem cuttings can also be rooted in water or moist mix."
+      ],
+      "expectations": "Most seeds sprout in 5 to 14 days. Parsley and peppers can be slower."
+    },
+    {
+      "scientificName": "Solanum melongena",
+      "commonName": "Eggplant",
+      "aliases": [],
+      "method": "Seed (basil and tomato also root from cuttings)",
+      "bestSeason": "Spring, after frost danger passes",
+      "steps": [
+        "Sow seeds in a warm, moist seed-starting mix at the depth suggested on the packet.",
+        "Keep warm and evenly moist until seedlings emerge.",
+        "Transplant once seedlings have a few true leaves.",
+        "For basil or tomato, stem cuttings can also be rooted in water or moist mix."
+      ],
+      "expectations": "Most seeds sprout in 5 to 14 days. Parsley and peppers can be slower."
+    },
+    {
+      "scientificName": "Passiflora incarnata",
+      "commonName": "Maypop",
+      "aliases": [
+        "Purple passionflower"
+      ],
+      "method": "Stem cuttings, seed, or suckers",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings with two or three nodes.",
+        "Remove the lower leaves and root in moist mix.",
+        "Alternatively, separate rooted suckers, or sow scarified seed."
+      ],
+      "expectations": "Cuttings usually root in 3 to 6 weeks."
+    },
+    {
+      "scientificName": "Passiflora edulis",
+      "commonName": "Passion fruit",
+      "aliases": [],
+      "method": "Stem cuttings, seed, or suckers",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings with two or three nodes.",
+        "Remove the lower leaves and root in moist mix.",
+        "Alternatively, separate rooted suckers, or sow scarified seed."
+      ],
+      "expectations": "Cuttings usually root in 3 to 6 weeks."
+    },
+    {
+      "scientificName": "Vitis rotundifolia",
+      "commonName": "Muscadine grape",
+      "aliases": [],
+      "method": "Hardwood cuttings or layering",
+      "bestSeason": "Late winter (cuttings) or spring (layering)",
+      "steps": [
+        "Take 20 to 30 cm (8 to 12 inch) dormant hardwood cuttings.",
+        "Insert them into free-draining mix with one or two buds above the surface.",
+        "Or bend a low shoot to the ground, pin it down, and cover part of it with soil until rooted."
+      ],
+      "expectations": "Cuttings and layers usually root over one growing season."
+    },
+    {
+      "scientificName": "Persea americana",
+      "commonName": "Avocado",
+      "aliases": [],
+      "method": "Seed, or air layering for true-to-type plants",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Sow fresh seed promptly, since many tropical fruit seeds lose viability quickly.",
+        "Plant in a deep pot with free-draining mix and keep warm and moist.",
+        "For named varieties, air layer a healthy branch by wounding it, wrapping with moist sphagnum, and covering with plastic."
+      ],
+      "expectations": "Seeds usually sprout in 2 to 8 weeks. Seedlings may take several years to fruit and may not match the parent. Air layers usually root in 6 to 12 weeks."
+    },
+    {
+      "scientificName": "Mangifera indica",
+      "commonName": "Mango",
+      "aliases": [],
+      "method": "Seed, or air layering for true-to-type plants",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Sow fresh seed promptly, since many tropical fruit seeds lose viability quickly.",
+        "Plant in a deep pot with free-draining mix and keep warm and moist.",
+        "For named varieties, air layer a healthy branch by wounding it, wrapping with moist sphagnum, and covering with plastic."
+      ],
+      "expectations": "Seeds usually sprout in 2 to 8 weeks. Seedlings may take several years to fruit and may not match the parent. Air layers usually root in 6 to 12 weeks."
+    },
+    {
+      "scientificName": "Carica papaya",
+      "commonName": "Papaya",
+      "aliases": [],
+      "method": "Seed (basil and tomato also root from cuttings)",
+      "bestSeason": "Spring, after frost danger passes",
+      "steps": [
+        "Sow seeds in a warm, moist seed-starting mix at the depth suggested on the packet.",
+        "Keep warm and evenly moist until seedlings emerge.",
+        "Transplant once seedlings have a few true leaves.",
+        "For basil or tomato, stem cuttings can also be rooted in water or moist mix."
+      ],
+      "expectations": "Most seeds sprout in 5 to 14 days. Parsley and peppers can be slower."
+    },
+    {
+      "scientificName": "Psidium guajava",
+      "commonName": "Guava",
+      "aliases": [],
+      "method": "Seed, or air layering for true-to-type plants",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Sow fresh seed promptly, since many tropical fruit seeds lose viability quickly.",
+        "Plant in a deep pot with free-draining mix and keep warm and moist.",
+        "For named varieties, air layer a healthy branch by wounding it, wrapping with moist sphagnum, and covering with plastic."
+      ],
+      "expectations": "Seeds usually sprout in 2 to 8 weeks. Seedlings may take several years to fruit and may not match the parent. Air layers usually root in 6 to 12 weeks."
+    },
+    {
+      "scientificName": "Averrhoa carambola",
+      "commonName": "Starfruit",
+      "aliases": [
+        "Carambola"
+      ],
+      "method": "Seed, or air layering for true-to-type plants",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Sow fresh seed promptly, since many tropical fruit seeds lose viability quickly.",
+        "Plant in a deep pot with free-draining mix and keep warm and moist.",
+        "For named varieties, air layer a healthy branch by wounding it, wrapping with moist sphagnum, and covering with plastic."
+      ],
+      "expectations": "Seeds usually sprout in 2 to 8 weeks. Seedlings may take several years to fruit and may not match the parent. Air layers usually root in 6 to 12 weeks."
+    },
+    {
+      "scientificName": "Litchi chinensis",
+      "commonName": "Lychee",
+      "aliases": [],
+      "method": "Seed, or air layering for true-to-type plants",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Sow fresh seed promptly, since many tropical fruit seeds lose viability quickly.",
+        "Plant in a deep pot with free-draining mix and keep warm and moist.",
+        "For named varieties, air layer a healthy branch by wounding it, wrapping with moist sphagnum, and covering with plastic."
+      ],
+      "expectations": "Seeds usually sprout in 2 to 8 weeks. Seedlings may take several years to fruit and may not match the parent. Air layers usually root in 6 to 12 weeks."
+    },
+    {
+      "scientificName": "Dimocarpus longan",
+      "commonName": "Longan",
+      "aliases": [],
+      "method": "Seed, or air layering for true-to-type plants",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Sow fresh seed promptly, since many tropical fruit seeds lose viability quickly.",
+        "Plant in a deep pot with free-draining mix and keep warm and moist.",
+        "For named varieties, air layer a healthy branch by wounding it, wrapping with moist sphagnum, and covering with plastic."
+      ],
+      "expectations": "Seeds usually sprout in 2 to 8 weeks. Seedlings may take several years to fruit and may not match the parent. Air layers usually root in 6 to 12 weeks."
+    },
+    {
+      "scientificName": "Artocarpus heterophyllus",
+      "commonName": "Jackfruit",
+      "aliases": [],
+      "method": "Seed, or air layering for true-to-type plants",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Sow fresh seed promptly, since many tropical fruit seeds lose viability quickly.",
+        "Plant in a deep pot with free-draining mix and keep warm and moist.",
+        "For named varieties, air layer a healthy branch by wounding it, wrapping with moist sphagnum, and covering with plastic."
+      ],
+      "expectations": "Seeds usually sprout in 2 to 8 weeks. Seedlings may take several years to fruit and may not match the parent. Air layers usually root in 6 to 12 weeks."
+    },
+    {
+      "scientificName": "Annona squamosa",
+      "commonName": "Sugar apple",
+      "aliases": [],
+      "method": "Seed, or air layering for true-to-type plants",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Sow fresh seed promptly, since many tropical fruit seeds lose viability quickly.",
+        "Plant in a deep pot with free-draining mix and keep warm and moist.",
+        "For named varieties, air layer a healthy branch by wounding it, wrapping with moist sphagnum, and covering with plastic."
+      ],
+      "expectations": "Seeds usually sprout in 2 to 8 weeks. Seedlings may take several years to fruit and may not match the parent. Air layers usually root in 6 to 12 weeks."
+    },
+    {
+      "scientificName": "Annona muricata",
+      "commonName": "Soursop",
+      "aliases": [
+        "Guanabana"
+      ],
+      "method": "Seed, or air layering for true-to-type plants",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Sow fresh seed promptly, since many tropical fruit seeds lose viability quickly.",
+        "Plant in a deep pot with free-draining mix and keep warm and moist.",
+        "For named varieties, air layer a healthy branch by wounding it, wrapping with moist sphagnum, and covering with plastic."
+      ],
+      "expectations": "Seeds usually sprout in 2 to 8 weeks. Seedlings may take several years to fruit and may not match the parent. Air layers usually root in 6 to 12 weeks."
+    },
+    {
+      "scientificName": "Coffea arabica",
+      "commonName": "Coffee",
+      "aliases": [],
+      "method": "Seed, or air layering for true-to-type plants",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Sow fresh seed promptly, since many tropical fruit seeds lose viability quickly.",
+        "Plant in a deep pot with free-draining mix and keep warm and moist.",
+        "For named varieties, air layer a healthy branch by wounding it, wrapping with moist sphagnum, and covering with plastic."
+      ],
+      "expectations": "Seeds usually sprout in 2 to 8 weeks. Seedlings may take several years to fruit and may not match the parent. Air layers usually root in 6 to 12 weeks."
+    },
+    {
+      "scientificName": "Theobroma cacao",
+      "commonName": "Cacao",
+      "aliases": [],
+      "method": "Seed, or air layering for true-to-type plants",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Sow fresh seed promptly, since many tropical fruit seeds lose viability quickly.",
+        "Plant in a deep pot with free-draining mix and keep warm and moist.",
+        "For named varieties, air layer a healthy branch by wounding it, wrapping with moist sphagnum, and covering with plastic."
+      ],
+      "expectations": "Seeds usually sprout in 2 to 8 weeks. Seedlings may take several years to fruit and may not match the parent. Air layers usually root in 6 to 12 weeks."
+    },
+    {
+      "scientificName": "Vanilla planifolia",
+      "commonName": "Vanilla orchid",
+      "aliases": [],
+      "method": "Stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut a length of vine with at least three to six nodes.",
+        "Remove leaves from the lower nodes.",
+        "Lay or plant the cutting in moist, airy mix near a support.",
+        "Keep warm, humid, and shaded."
+      ],
+      "expectations": "Roots usually form in 4 to 8 weeks. Vanilla grown from cuttings may take 3 or more years to flower."
+    },
+    {
+      "scientificName": "Piper nigrum",
+      "commonName": "Black pepper",
+      "aliases": [],
+      "method": "Stem cuttings",
+      "bestSeason": "Spring to summer",
+      "steps": [
+        "Cut a length of vine with at least three to six nodes.",
+        "Remove leaves from the lower nodes.",
+        "Lay or plant the cutting in moist, airy mix near a support.",
+        "Keep warm, humid, and shaded."
+      ],
+      "expectations": "Roots usually form in 4 to 8 weeks. Vanilla grown from cuttings may take 3 or more years to flower."
+    },
+    {
+      "scientificName": "Moringa oleifera",
+      "commonName": "Moringa",
+      "aliases": [
+        "Drumstick tree"
+      ],
+      "method": "Seed",
+      "bestSeason": "Spring",
+      "steps": [
+        "Nick or lightly sand hard seed coats, then soak seeds in warm water for 12 to 24 hours.",
+        "Sow about 1 cm (half an inch) deep in free-draining mix.",
+        "Keep warm and moist until germination.",
+        "Pot seedlings on once they have a few true leaves."
+      ],
+      "expectations": "Germination usually takes 1 to 4 weeks. Trees grown from seed may take several years to flower."
+    },
+    {
+      "scientificName": "Azadirachta indica",
+      "commonName": "Neem",
+      "aliases": [],
+      "method": "Seed",
+      "bestSeason": "Spring",
+      "steps": [
+        "Nick or lightly sand hard seed coats, then soak seeds in warm water for 12 to 24 hours.",
+        "Sow about 1 cm (half an inch) deep in free-draining mix.",
+        "Keep warm and moist until germination.",
+        "Pot seedlings on once they have a few true leaves."
+      ],
+      "expectations": "Germination usually takes 1 to 4 weeks. Trees grown from seed may take several years to flower."
+    },
+    {
+      "scientificName": "Murraya paniculata",
+      "commonName": "Orange jasmine",
+      "aliases": [
+        "Mock orange"
+      ],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Murraya koenigii",
+      "commonName": "Curry leaf",
+      "aliases": [],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Cinnamomum verum",
+      "commonName": "Cinnamon",
+      "aliases": [],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    },
+    {
+      "scientificName": "Laurus nobilis",
+      "commonName": "Bay laurel",
+      "aliases": [
+        "Sweet bay"
+      ],
+      "method": "Semi-hardwood stem cuttings",
+      "bestSeason": "Late spring to summer",
+      "steps": [
+        "Take 10 to 15 cm (4 to 6 inch) cuttings from healthy, semi-ripe stems and remove the lower leaves.",
+        "Dip the base in rooting hormone if available.",
+        "Insert into moist, well-draining mix and cover loosely to hold humidity.",
+        "Keep warm, in bright indirect light, and lightly moist until rooted."
+      ],
+      "expectations": "Most cuttings root in 4 to 10 weeks. Oleander sap is toxic, so wear gloves and keep cuttings away from children and pets."
+    }
+  ]
+}

@@ -20,7 +20,7 @@ Android 8.0 (API 26) or newer is required.
 
 On Android 13+, allow notifications when prompted so the morning checklist and cold alerts can appear.
 
-Current app version: **1.1.0** (`versionCode` 3).
+Current app version: **1.2.0** (`versionCode` 4).
 
 ## Release signing
 
@@ -71,8 +71,20 @@ Until both a location and a zone are saved, Grove skips cold-weather lookups and
 - Export and import a local zip backup of plants, notes, history, settings, photos, placement tags, and unknown plants
 - Export a shareable **Grove - Plant Diary** PDF showcase of each plant's latest photo, name, species, and Indoor/Outdoor tag
 - Check GitHub Releases for a newer APK from Settings
+- Read the bundled changelog from **Changelog** next to **Check for Updates** in Settings
+- Browse the offline **Pest Guide** for common plant pests, symptoms, treatments, and prevention
+- See offline, plant-specific propagation instructions on each plant's detail screen
 
 The PDF export is a personal photo, name, and species showcase. The app has no marketplace, share-to-sell, or listing features.
+
+## Version 1.2
+
+- **Changelog:** Settings has a **Changelog** button beside **Check for Updates**. It opens a scrollable screen of release notes for v1.2.0, v1.1.0, and v1.0.0, newest first, read from a changelog bundled in the app.
+- **Scrollable update dialog:** the **Update available** dialog scrolls when release notes are long, so they are not cut off on smaller screens.
+- **Pest Guide:** a searchable offline guide covering spider mites, fungus gnats, mealybugs, aphids, scale insects, whiteflies, thrips, slugs and snails, root rot, and caterpillars. Each entry lists symptoms, how to spot the problem, common hosts, organic and home treatments, and prevention tips. Open it from the **Pest Guide** button on My Plants or from Settings.
+- **Propagation:** the plant detail screen shows a **Propagation** card for the plant's species, with the method, best season, step-by-step instructions, and what to expect. Unknown and custom plants show general propagation guidance.
+
+See [CHANGELOG.md](CHANGELOG.md) for the full release history.
 
 ## Version 1.1
 
@@ -90,4 +102,4 @@ The PDF export is a personal photo, name, and species showcase. The app has no m
 ./gradlew assembleRelease
 ```
 
-Unit tests cover watering schedule math, indoor/outdoor watering recalculation, snooze, plant list filters, unknown-plant handling, photo EXIF orientation mapping, Room placement migration defaults, backup import of older plant records, repotting reminders, zone-aware cold flagging with indoor exclusion, location query building, hidden profile sections, version comparison, and API-limit warning rules.
+Unit tests cover watering schedule math, indoor/outdoor watering recalculation, snooze, plant list filters, unknown-plant handling, photo EXIF orientation mapping, Room placement migration defaults, backup import of older plant records, repotting reminders, zone-aware cold flagging with indoor exclusion, location query building, hidden profile sections, version comparison, API-limit warning rules, bundled changelog loading and ordering, pest guide loading and search, and propagation lookup with a fallback for unknown plants.

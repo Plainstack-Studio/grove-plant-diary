@@ -7,6 +7,7 @@ import com.grove.plantcare.data.local.PlantEntity
 import com.grove.plantcare.data.local.PlantPhotoEntity
 import com.grove.plantcare.data.local.WateringEventEntity
 import com.grove.plantcare.di.AppContainer
+import com.grove.plantcare.domain.propagation.PropagationGuide
 import com.grove.plantcare.domain.profile.PlantPlacement
 import com.grove.plantcare.domain.profile.PlantStatus
 import com.grove.plantcare.domain.profile.ProfileSectionVisibility
@@ -26,6 +27,7 @@ data class PlantDetailUiState(
     val photos: List<PlantPhotoEntity> = emptyList(),
     val photoRevision: Long = 0L,
     val sections: ProfileSectionVisibility = ProfileSections.visibility(0, null, 0, PlantStatus.ACTIVE),
+    val propagation: PropagationGuide? = null,
 )
 
 class PlantDetailViewModel(
@@ -52,6 +54,9 @@ class PlantDetailViewModel(
                 photoCount = photos.size,
                 status = status,
             ),
+            propagation = plant?.let {
+                container.propagationCatalog.find(it.scientificName, it.commonName)
+            },
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PlantDetailUiState())
 

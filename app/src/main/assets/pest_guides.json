@@ -1,0 +1,284 @@
+[
+  {
+    "id": "spider-mites",
+    "name": "Spider mites",
+    "aliases": [
+      "Red spider mite",
+      "Two-spotted spider mite"
+    ],
+    "summary": "Tiny sap-sucking arachnids that thrive in hot, dry air and spin fine webbing on leaves.",
+    "setting": "Indoor and outdoor",
+    "symptoms": [
+      "Fine pale or yellow stippling and speckling across leaves",
+      "Leaves look dull, bronzed, or dusty and may dry out and drop",
+      "Fine silky webbing between leaves, along stems, or under leaf edges"
+    ],
+    "howToSpot": "Hold a sheet of white paper under a leaf and tap it. Tiny moving specks that smear reddish or green are likely mites. A magnifying glass shows eight-legged dots on the undersides of leaves.",
+    "hosts": "Common on hibiscus, citrus, roses, croton, palms, ivy, and many houseplants, especially in warm, dry, still air.",
+    "treatments": [
+      "Isolate the plant and rinse the leaves, especially the undersides, with a strong spray of lukewarm water.",
+      "Wipe leaves with a damp cloth, then spray with insecticidal soap or neem oil, coating the undersides.",
+      "Repeat every 5 to 7 days for two to three weeks to catch newly hatched mites.",
+      "Raise humidity around indoor plants, since mites dislike moist air."
+    ],
+    "prevention": [
+      "Mist or rinse foliage regularly and avoid hot, dry spots near heaters or vents.",
+      "Inspect new plants and the undersides of leaves weekly.",
+      "Avoid over-fertilizing with nitrogen, which encourages tender growth mites prefer."
+    ]
+  },
+  {
+    "id": "fungus-gnats",
+    "name": "Fungus gnats",
+    "aliases": [
+      "Sciarid flies",
+      "Soil gnats"
+    ],
+    "summary": "Small dark flies whose larvae live in damp potting mix and feed on fungi and tender roots.",
+    "setting": "Mostly indoor",
+    "symptoms": [
+      "Tiny black flies hovering around soil or running across the pot surface",
+      "Seedlings or small plants wilting or growing poorly despite watering",
+      "Small translucent larvae with black heads in the top layer of soil"
+    ],
+    "howToSpot": "Watch for flies lifting off when you water or move the pot. Place a yellow sticky trap near the soil to catch adults and confirm the problem.",
+    "hosts": "Houseplants in moisture-retentive potting mix, seedlings, and plants kept constantly damp or in low light.",
+    "treatments": [
+      "Let the top 2 to 5 cm (1 to 2 inches) of soil dry between waterings to make it unwelcoming to larvae.",
+      "Put yellow sticky traps at soil level to catch adult flies.",
+      "Water the soil with a Bacillus thuringiensis israelensis (BTI) product labeled for fungus gnats, following the label.",
+      "Top-dress the soil with a thin layer of sand or fine gravel so adults cannot lay eggs easily.",
+      "Repot into fresh, well-draining mix if the infestation is heavy."
+    ],
+    "prevention": [
+      "Avoid overwatering and empty saucers and cachepots after watering.",
+      "Use clean, well-draining potting mix and remove fallen leaves from the soil surface.",
+      "Quarantine new plants for a couple of weeks."
+    ]
+  },
+  {
+    "id": "mealybugs",
+    "name": "Mealybugs",
+    "aliases": [
+      "Cottony cushion-like bugs"
+    ],
+    "summary": "Soft, oval insects covered in white waxy fluff that cluster in leaf joints and stem crevices.",
+    "setting": "Indoor and outdoor",
+    "symptoms": [
+      "White, cottony tufts in leaf axils, along stems, or under leaves",
+      "Sticky honeydew on leaves, pots, or surfaces below the plant",
+      "Black sooty mold growing on honeydew, plus yellowing or distorted new growth"
+    ],
+    "howToSpot": "Look closely where leaves meet stems and under leaves. Mealybugs look like small bits of cotton that do not brush away easily.",
+    "hosts": "Succulents, citrus, orchids, hoya, croton, ficus, and many tropical houseplants.",
+    "treatments": [
+      "Dab visible mealybugs with a cotton swab dipped in rubbing alcohol.",
+      "Rinse the plant with water, then spray insecticidal soap or neem oil into crevices.",
+      "Repeat weekly until no new cottony clusters appear.",
+      "For heavy infestations, prune badly affected stems and check roots for root mealybugs when repotting."
+    ],
+    "prevention": [
+      "Inspect new plants, including leaf axils and pot rims, before bringing them near others.",
+      "Keep plants from touching so pests cannot crawl between them.",
+      "Check regularly, especially in winter when indoor plants are stressed."
+    ]
+  },
+  {
+    "id": "aphids",
+    "name": "Aphids",
+    "aliases": [
+      "Plant lice",
+      "Greenfly",
+      "Blackfly"
+    ],
+    "summary": "Small, soft-bodied insects that cluster on tender new growth and flower buds to suck sap.",
+    "setting": "Mostly outdoor, sometimes indoor",
+    "symptoms": [
+      "Clusters of tiny green, black, yellow, or pink insects on shoot tips and buds",
+      "Curled, puckered, or distorted new leaves",
+      "Sticky honeydew and sooty mold, and sometimes ants tending the colony"
+    ],
+    "howToSpot": "Check the undersides of young leaves and around buds. Aphids are pear-shaped and slow-moving, often packed tightly together.",
+    "hosts": "Hibiscus, roses, citrus, peppers, tomatoes, herbs, and many flowering shrubs and annuals.",
+    "treatments": [
+      "Knock aphids off with a firm spray of water, repeating every few days.",
+      "Spray insecticidal soap or neem oil, covering the undersides of leaves.",
+      "Pinch off heavily infested shoot tips.",
+      "Encourage lady beetles and lacewings outdoors, which feed on aphids."
+    ],
+    "prevention": [
+      "Avoid heavy nitrogen feeding that produces soft, sappy growth.",
+      "Inspect new growth weekly during spring and early summer.",
+      "Control ants that protect aphid colonies."
+    ]
+  },
+  {
+    "id": "scale-insects",
+    "name": "Scale insects",
+    "aliases": [
+      "Soft scale",
+      "Armored scale"
+    ],
+    "summary": "Sap-sucking insects that look like small bumps or shells stuck to stems and leaves.",
+    "setting": "Indoor and outdoor",
+    "symptoms": [
+      "Brown, tan, or white bumps along stems, leaf veins, or the undersides of leaves",
+      "Sticky honeydew and black sooty mold (mostly from soft scale)",
+      "Yellowing leaves, weak growth, and leaf drop"
+    ],
+    "howToSpot": "Run a fingernail gently over a bump. Scale can often be lifted off, while natural bark bumps cannot. Look along stems and leaf midribs.",
+    "hosts": "Citrus, ficus, palms, ferns, orchids, oleander, and woody shrubs.",
+    "treatments": [
+      "Scrape or wipe scale off with a soft brush, cloth, or cotton swab.",
+      "Dab remaining scale with rubbing alcohol on a swab.",
+      "Spray horticultural or neem oil to smother crawlers, coating stems and leaf undersides.",
+      "Repeat every 7 to 10 days, since eggs hatch over time."
+    ],
+    "prevention": [
+      "Inspect stems and leaf undersides of new plants.",
+      "Prune out heavily infested branches.",
+      "Keep plants healthy and avoid crowding, which makes inspection harder."
+    ]
+  },
+  {
+    "id": "whiteflies",
+    "name": "Whiteflies",
+    "aliases": [
+      "Greenhouse whitefly",
+      "Silverleaf whitefly"
+    ],
+    "summary": "Tiny white, moth-like insects that fly up in a cloud when an infested plant is disturbed.",
+    "setting": "Indoor and outdoor",
+    "symptoms": [
+      "Clouds of tiny white insects rising when leaves are touched",
+      "Pale, flat oval nymphs on the undersides of leaves",
+      "Yellowing leaves, sticky honeydew, and sooty mold"
+    ],
+    "howToSpot": "Gently shake or brush the foliage and watch for small white flies. Turn leaves over to find nymphs and eggs underneath.",
+    "hosts": "Hibiscus, lantana, tomatoes, peppers, begonias, poinsettias, and many greenhouse and patio plants.",
+    "treatments": [
+      "Spray the undersides of leaves with water to dislodge adults and nymphs.",
+      "Hang yellow sticky traps to catch flying adults.",
+      "Spray insecticidal soap or neem oil on leaf undersides every 5 to 7 days.",
+      "Remove and discard heavily infested leaves."
+    ],
+    "prevention": [
+      "Inspect the undersides of leaves on new plants.",
+      "Avoid overcrowding and keep good air circulation.",
+      "Remove weeds and plant debris that can shelter whiteflies."
+    ]
+  },
+  {
+    "id": "thrips",
+    "name": "Thrips",
+    "aliases": [
+      "Thunder flies",
+      "Western flower thrips"
+    ],
+    "summary": "Slender, tiny insects that rasp plant tissue and suck the sap, scarring leaves and flowers.",
+    "setting": "Indoor and outdoor",
+    "symptoms": [
+      "Silvery, streaked, or stippled patches on leaves",
+      "Tiny black specks of droppings on damaged areas",
+      "Distorted, streaked, or browned flowers and buds that may fail to open"
+    ],
+    "howToSpot": "Tap a flower or leaf over white paper and look for thin, fast-moving specks. A magnifier shows their narrow bodies.",
+    "hosts": "Roses, hibiscus, orchids, gardenias, peppers, and many flowering plants.",
+    "treatments": [
+      "Remove and discard damaged flowers and leaves.",
+      "Rinse foliage and spray insecticidal soap or neem oil, reaching buds and leaf undersides.",
+      "Use blue or yellow sticky traps to monitor and reduce adults.",
+      "Repeat treatments weekly for several weeks to break the life cycle."
+    ],
+    "prevention": [
+      "Inspect flowers and buds on new plants.",
+      "Remove spent blooms and plant debris.",
+      "Keep plants well watered, since drought-stressed plants are more vulnerable."
+    ]
+  },
+  {
+    "id": "slugs-and-snails",
+    "name": "Slugs and snails",
+    "aliases": [
+      "Garden snails"
+    ],
+    "summary": "Soft-bodied mollusks that feed at night, chewing ragged holes in leaves and leaving slime trails.",
+    "setting": "Mostly outdoor",
+    "symptoms": [
+      "Irregular, ragged holes in leaves, often starting from the edges",
+      "Silvery, dried slime trails on leaves, pots, or paving",
+      "Seedlings or tender leaves chewed down overnight"
+    ],
+    "howToSpot": "Check plants after dark or early in the morning with a flashlight. Look under pots, boards, mulch, and dense leaves where they hide during the day.",
+    "hosts": "Hostas, lettuce, basil, seedlings, ferns, impatiens, and tender bedding plants in damp, shady spots.",
+    "treatments": [
+      "Hand-pick slugs and snails in the evening or early morning.",
+      "Set shallow dishes of beer sunk to soil level as traps, and empty them daily.",
+      "Scatter iron phosphate bait labeled for slugs and snails around affected plants, following the label.",
+      "Place copper tape around pots or raised beds as a barrier."
+    ],
+    "prevention": [
+      "Water in the morning so soil dries by evening.",
+      "Clear leaf litter, boards, and dense ground cover where they shelter.",
+      "Raise pots off damp ground and avoid thick mulch right against stems."
+    ]
+  },
+  {
+    "id": "root-rot",
+    "name": "Root rot",
+    "aliases": [
+      "Overwatering rot",
+      "Pythium",
+      "Phytophthora"
+    ],
+    "summary": "A soil-borne disease, usually from waterlogged soil, that rots roots and starves the plant.",
+    "setting": "Indoor and outdoor",
+    "symptoms": [
+      "Wilting or yellowing leaves even though the soil is wet",
+      "Soft, brown or black, mushy roots instead of firm white ones",
+      "Sour or musty smell from the soil, and a soft stem base"
+    ],
+    "howToSpot": "Slide the plant out of its pot and check the roots. Healthy roots are firm and pale; rotted roots are brown, soft, and may fall apart when touched.",
+    "hosts": "Succulents, snake plants, ZZ plants, pothos, and any plant in poorly draining soil or a pot without drainage.",
+    "treatments": [
+      "Stop watering and remove the plant from its pot.",
+      "Trim away mushy, dark roots with clean scissors.",
+      "Repot into fresh, well-draining mix in a pot with drainage holes.",
+      "Water lightly only when the mix begins to dry, and discard badly rotted plants to protect others."
+    ],
+    "prevention": [
+      "Use pots with drainage holes and empty saucers after watering.",
+      "Choose a potting mix suited to the plant, such as a gritty mix for succulents.",
+      "Check soil moisture before watering rather than watering on a fixed schedule alone."
+    ]
+  },
+  {
+    "id": "caterpillars",
+    "name": "Caterpillars",
+    "aliases": [
+      "Leaf-eating larvae",
+      "Loopers",
+      "Hornworms"
+    ],
+    "summary": "Larvae of moths and butterflies that chew leaves, sometimes stripping a plant quickly.",
+    "setting": "Mostly outdoor",
+    "symptoms": [
+      "Chewed holes or missing sections along leaf edges",
+      "Skeletonized leaves with only veins left",
+      "Dark droppings (frass) on leaves or below the plant"
+    ],
+    "howToSpot": "Look under leaves and along stems for caterpillars, which often match the leaf color. Fresh droppings are a good clue.",
+    "hosts": "Citrus, hibiscus, tomatoes, peppers, brassicas, passionflower, and many ornamentals.",
+    "treatments": [
+      "Hand-pick caterpillars and drop them into soapy water, or relocate them if they are welcome butterflies.",
+      "Spray Bacillus thuringiensis (BT) labeled for caterpillars on affected leaves, following the label.",
+      "Spray neem oil on young larvae if needed.",
+      "Recheck every few days, since new eggs may hatch."
+    ],
+    "prevention": [
+      "Inspect leaf undersides for eggs and small larvae.",
+      "Use lightweight row cover over vegetables where practical.",
+      "Encourage birds and beneficial insects in the garden."
+    ]
+  }
+]

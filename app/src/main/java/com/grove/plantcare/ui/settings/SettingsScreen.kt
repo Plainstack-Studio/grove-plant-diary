@@ -15,8 +15,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
@@ -47,7 +50,11 @@ import com.grove.plantcare.ui.components.SectionLabel
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SettingsScreen(viewModel: SettingsViewModel) {
+fun SettingsScreen(
+    viewModel: SettingsViewModel,
+    onOpenChangelog: () -> Unit,
+    onOpenPestGuide: () -> Unit,
+) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val ui by viewModel.ui.collectAsStateWithLifecycle()
     var locationName by remember(settings.locationName) { mutableStateOf(settings.locationName) }
@@ -117,8 +124,30 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
                 SectionLabel("App version")
                 Text(viewModel.installedVersionLabel, style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(8.dp))
-                Button(onClick = viewModel::checkForUpdates, enabled = !ui.busy) {
-                    Text(if (ui.busy) "Working…" else "Check for Updates")
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Button(onClick = viewModel::checkForUpdates, enabled = !ui.busy) {
+                        Text(if (ui.busy) "Working…" else "Check for Updates")
+                    }
+                    OutlinedButton(onClick = onOpenChangelog) {
+                        Text("Changelog")
+                    }
+                }
+            }
+        }
+
+        item {
+            GroveCard {
+                SectionLabel("Pest Guide")
+                Text(
+                    "Identify common indoor and outdoor plant pests and see organic and home treatments. Works offline.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(10.dp))
+                OutlinedButton(onClick = onOpenPestGuide) {
+                    Text("Open Pest Guide")
                 }
             }
         }
@@ -340,10 +369,14 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
             onDismissRequest = viewModel::dismissUpdate,
             title = { Text("Update available") },
             text = {
-                Column {
+                Column(
+                    modifier = Modifier
+                        .heightIn(max = 360.dp)
+                        .verticalScroll(rememberScrollState()),
+                ) {
                     Text("Grove - Plant Diary ${result.latestVersion}")
                     Spacer(Modifier.height(8.dp))
-                    Text(result.releaseNotes)
+                    Text(result.releaseNotes.ifBlank { "No release notes were provided." })
                 }
             },
             confirmButton = {
