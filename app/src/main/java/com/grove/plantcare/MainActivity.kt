@@ -26,6 +26,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -41,6 +42,7 @@ import com.grove.plantcare.data.alerts.ApiLimitAlert
 import com.grove.plantcare.data.prefs.AppSettings
 import com.grove.plantcare.notify.GroveNotifications
 import com.grove.plantcare.ui.GroveViewModelFactory
+import com.grove.plantcare.BuildConfig
 import com.grove.plantcare.ui.add.AddPlantScreen
 import com.grove.plantcare.ui.add.AddPlantViewModel
 import com.grove.plantcare.ui.detail.PlantDetailScreen
@@ -49,6 +51,8 @@ import com.grove.plantcare.ui.identify.IdentifyPlantScreen
 import com.grove.plantcare.ui.identify.IdentifyPlantViewModel
 import com.grove.plantcare.ui.plants.PlantsScreen
 import com.grove.plantcare.ui.plants.PlantsViewModel
+import com.grove.plantcare.ui.changelog.ChangelogScreen
+import com.grove.plantcare.ui.pests.PestGuideScreen
 import com.grove.plantcare.ui.settings.SettingsScreen
 import com.grove.plantcare.ui.settings.SettingsViewModel
 import com.grove.plantcare.ui.theme.GroveTheme
@@ -175,6 +179,7 @@ private fun GroveRoot(app: GroveApp, openToday: Boolean) {
                 PlantsScreen(
                     viewModel = vm,
                     onOpenPlant = { navController.navigate("plant/$it") },
+                    onOpenPestGuide = { navController.navigate("pests") },
                     onExportShowcase = {
                         scope.launch(Dispatchers.IO) {
                             val plants = app.container.plantRepository.getAllPlants()
@@ -186,7 +191,26 @@ private fun GroveRoot(app: GroveApp, openToday: Boolean) {
             }
             composable("settings") {
                 val vm: SettingsViewModel = viewModel(factory = factory)
-                SettingsScreen(vm)
+                SettingsScreen(
+                    vm,
+                    onOpenChangelog = { navController.navigate("changelog") },
+                    onOpenPestGuide = { navController.navigate("pests") },
+                )
+            }
+            composable("changelog") {
+                val entries = remember(app) { app.container.changelogCatalog.all() }
+                ChangelogScreen(
+                    entries = entries,
+                    currentVersion = BuildConfig.VERSION_NAME,
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            composable("pests") {
+                val guides = remember(app) { app.container.pestGuideCatalog.all() }
+                PestGuideScreen(
+                    guides = guides,
+                    onBack = { navController.popBackStack() },
+                )
             }
             composable("add") {
                 val vm: AddPlantViewModel = viewModel(factory = factory)

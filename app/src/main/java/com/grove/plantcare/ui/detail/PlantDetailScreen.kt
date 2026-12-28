@@ -215,6 +215,40 @@ fun PlantDetailScreen(
                 }
             }
 
+            state.propagation?.let { propagation ->
+                item {
+                    GroveCard {
+                        SectionLabel("Propagation")
+                        Text("Method: ${propagation.method}")
+                        Text("Best season: ${propagation.bestSeason}")
+                        if (propagation.steps.isNotEmpty()) {
+                            Spacer(Modifier.height(8.dp))
+                            propagation.steps.forEachIndexed { index, step ->
+                                Row(Modifier.padding(vertical = 2.dp)) {
+                                    Text("${index + 1}.  ")
+                                    Text(step)
+                                }
+                            }
+                        }
+                        if (propagation.expectations.isNotBlank()) {
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                "What to expect: ${propagation.expectations}",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        if (!propagation.speciesSpecific) {
+                            Spacer(Modifier.height(6.dp))
+                            Text(
+                                "General guidance, because this plant has no species-specific propagation entry.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+
             item {
                 GroveCard {
                     SectionLabel("Repotting reminder")

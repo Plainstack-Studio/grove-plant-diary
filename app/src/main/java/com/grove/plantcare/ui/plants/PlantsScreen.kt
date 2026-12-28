@@ -42,14 +42,23 @@ fun PlantsScreen(
     viewModel: PlantsViewModel,
     onOpenPlant: (Long) -> Unit,
     onExportShowcase: () -> Unit,
+    onOpenPestGuide: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
         Spacer(Modifier.height(12.dp))
         Text("My plants", style = MaterialTheme.typography.displaySmall)
         Spacer(Modifier.height(8.dp))
-        OutlinedButton(onClick = onExportShowcase) {
-            Text("Export Plant Showcase (PDF)")
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            OutlinedButton(onClick = onExportShowcase) {
+                Text("Export Plant Showcase (PDF)")
+            }
+            OutlinedButton(onClick = onOpenPestGuide) {
+                Text("Pest Guide")
+            }
         }
         Spacer(Modifier.height(12.dp))
         OutlinedTextField(
