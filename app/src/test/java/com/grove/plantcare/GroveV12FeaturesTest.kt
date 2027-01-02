@@ -26,8 +26,8 @@ class GroveV12FeaturesTest {
     @Test
     fun changelogAssetParsesNewestFirstWithRequiredVersions() {
         val entries = ChangelogParser.parse(asset("changelog.json"))
-        assertThat(entries.map { it.version }).containsExactly("1.2.0", "1.1.0", "1.0.0").inOrder()
-        assertThat(entries.map { it.date }).containsExactly("2026-12-28", "2026-12-24", "2026-12-23").inOrder()
+        assertThat(entries.map { it.version }).containsExactly("1.3.0", "1.2.0", "1.1.0", "1.0.0").inOrder()
+        assertThat(entries.map { it.date }).containsExactly("2027-01-01", "2026-12-28", "2026-12-24", "2026-12-23").inOrder()
         entries.forEach { entry ->
             assertThat(entry.highlights).isNotEmpty()
             entry.highlights.forEach { assertThat(it).isNotEmpty() }
@@ -35,16 +35,16 @@ class GroveV12FeaturesTest {
         assertThat(ChangelogParser.containsVersion(entries, "v1.2.0")).isTrue()
         assertThat(ChangelogParser.containsVersion(entries, "1.1.0")).isTrue()
         assertThat(ChangelogParser.containsVersion(entries, "1.0.0")).isTrue()
-        assertThat(entries.first().versionLabel).isEqualTo("v1.2.0")
+        assertThat(entries.first().versionLabel).isEqualTo("v1.3.0")
     }
 
     @Test
     fun changelogIncludesTheInstalledAppVersion() {
         val entries = ChangelogParser.parse(asset("changelog.json"))
         val installed = BuildConfig.VERSION_NAME.removeSuffix("-debug")
-        assertThat(installed).isEqualTo("1.2.0")
+        assertThat(installed).isEqualTo("1.3.0")
         assertThat(ChangelogParser.containsVersion(entries, installed)).isTrue()
-        assertThat(BuildConfig.VERSION_CODE).isEqualTo(4)
+        assertThat(BuildConfig.VERSION_CODE).isEqualTo(5)
     }
 
     @Test

@@ -2,6 +2,12 @@
 
 All notable changes to Grove - Plant Diary are listed here, newest first.
 
+## v1.3.0 - 2027-01-01
+
+- **Pest pictures:** each pest in the offline Pest Guide now shows a reference picture, with a photo credit under it. Tap the credit to open the source, and see **Image credits** from the Pest Guide or Settings for every picture's title, author, source, and license.
+- **Daily watering reminder:** an optional notification lists every plant that needs water that day, at a time you choose in Settings (9:00 AM by default). Nothing is sent on days when no plant is due, and tapping it opens My Plants.
+- **My Plants:** the search bar and filter chips scroll away as you scroll down the list, so the plant list fills the screen, and they come back when you scroll up.
+
 ## v1.2.0 - 2026-12-28
 
 - **Changelog in Settings:** tap **Changelog** next to **Check for Updates** to read what changed in each release, newest first. It is bundled with the app and works offline.
