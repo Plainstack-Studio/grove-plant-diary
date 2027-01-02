@@ -33,6 +33,9 @@ data class AppSettings(
     val cachedOvernightLowF: Double? = null,
     val cachedForecastDate: String? = null,
     val cachedForecastFetchedAtMillis: Long? = null,
+    val wateringReminderEnabled: Boolean = false,
+    val wateringReminderHour: Int = 9,
+    val wateringReminderMinute: Int = 0,
 ) {
     val hasLocation: Boolean
         get() = latitude != null && longitude != null
@@ -68,6 +71,9 @@ class SettingsStore(private val context: Context) {
     private val cachedLowKey = doublePreferencesKey("cached_overnight_low_f")
     private val cachedDateKey = stringPreferencesKey("cached_forecast_date")
     private val cachedFetchedKey = stringPreferencesKey("cached_forecast_fetched")
+    private val wateringReminderEnabledKey = booleanPreferencesKey("watering_reminder_enabled")
+    private val wateringReminderHourKey = intPreferencesKey("watering_reminder_hour")
+    private val wateringReminderMinuteKey = intPreferencesKey("watering_reminder_minute")
 
     private val secretPrefs: SharedPreferences by lazy { createSecretPrefs(context) }
 
@@ -87,6 +93,9 @@ class SettingsStore(private val context: Context) {
             cachedOvernightLowF = prefs[cachedLowKey],
             cachedForecastDate = prefs[cachedDateKey],
             cachedForecastFetchedAtMillis = prefs[cachedFetchedKey]?.toLongOrNull(),
+            wateringReminderEnabled = prefs[wateringReminderEnabledKey] ?: false,
+            wateringReminderHour = prefs[wateringReminderHourKey] ?: 9,
+            wateringReminderMinute = prefs[wateringReminderMinuteKey] ?: 0,
         )
     }
 
@@ -106,6 +115,17 @@ class SettingsStore(private val context: Context) {
             it[eveningEnabledKey] = enabled
             it[eveningHourKey] = hour.coerceIn(0, 23)
             it[eveningMinuteKey] = minute.coerceIn(0, 59)
+        }
+    }
+
+    suspend fun setWateringReminderEnabled(enabled: Boolean) {
+        context.settingsDataStore.edit { it[wateringReminderEnabledKey] = enabled }
+    }
+
+    suspend fun setWateringReminderTime(hour: Int, minute: Int) {
+        context.settingsDataStore.edit {
+            it[wateringReminderHourKey] = hour.coerceIn(0, 23)
+            it[wateringReminderMinuteKey] = minute.coerceIn(0, 59)
         }
     }
 

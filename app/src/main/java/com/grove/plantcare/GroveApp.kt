@@ -4,6 +4,7 @@ import android.app.Application
 import com.grove.plantcare.di.AppContainer
 import com.grove.plantcare.notify.GroveNotifications
 import com.grove.plantcare.work.ReminderScheduler
+import com.grove.plantcare.work.WateringReminderScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -22,6 +23,12 @@ class GroveApp : Application() {
         GroveNotifications.ensureChannels(this)
         scope.launch {
             val settings = container.settingsStore.settings.first()
+            WateringReminderScheduler.sync(
+                context = this@GroveApp,
+                enabled = settings.wateringReminderEnabled,
+                hour = settings.wateringReminderHour,
+                minute = settings.wateringReminderMinute,
+            )
             ReminderScheduler.scheduleAll(
                 context = this@GroveApp,
                 morningHour = settings.morningHour,

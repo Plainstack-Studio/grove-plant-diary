@@ -11,6 +11,7 @@ import com.grove.plantcare.data.update.UpdateCheckResult
 import com.grove.plantcare.di.AppContainer
 import com.grove.plantcare.domain.cold.UsdaZone
 import com.grove.plantcare.work.ReminderScheduler
+import com.grove.plantcare.work.WateringReminderScheduler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -100,6 +101,40 @@ class SettingsViewModel(
                 eveningEnabled = enabled,
                 eveningHour = current.eveningHour,
                 eveningMinute = current.eveningMinute,
+            )
+        }
+    }
+
+    /** Turns the daily watering reminder on or off and schedules or cancels it. */
+    fun setWateringReminderEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            container.settingsStore.setWateringReminderEnabled(enabled)
+            val current = container.settingsStore.settings.first()
+            WateringReminderScheduler.sync(
+                context = container.appContext,
+                enabled = enabled,
+                hour = current.wateringReminderHour,
+                minute = current.wateringReminderMinute,
+            )
+        }
+    }
+
+    fun setWateringReminderTime(hour: Int, minute: Int) {
+        viewModelScope.launch {
+            container.settingsStore.setWateringReminderTime(hour, minute)
+            val current = container.settingsStore.settings.first()
+            if (current.wateringReminderEnabled) {
+                WateringReminderScheduler.scheduleNext(
+                    container.appContext,
+                    current.wateringReminderHour,
+                    current.wateringReminderMinute,
+                )
+            }
+            _ui.value = _ui.value.copy(
+                message = "Watering reminder time saved: %02d:%02d.".format(
+                    current.wateringReminderHour,
+                    current.wateringReminderMinute,
+                ),
             )
         }
     }

@@ -52,6 +52,7 @@ import com.grove.plantcare.ui.identify.IdentifyPlantViewModel
 import com.grove.plantcare.ui.plants.PlantsScreen
 import com.grove.plantcare.ui.plants.PlantsViewModel
 import com.grove.plantcare.ui.changelog.ChangelogScreen
+import com.grove.plantcare.ui.pests.ImageCreditsScreen
 import com.grove.plantcare.ui.pests.PestGuideScreen
 import com.grove.plantcare.ui.settings.SettingsScreen
 import com.grove.plantcare.ui.settings.SettingsViewModel
@@ -68,10 +69,15 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         val app = application as GroveApp
         handleWaterIntent(intent)
+        openPlantsRequests.intValue += if (intent.getBooleanExtra(GroveNotifications.EXTRA_OPEN_PLANTS, false)) 1 else 0
         setContent {
             val settings by app.container.settingsStore.settings.collectAsStateWithLifecycle(AppSettings())
             GroveTheme(themeMode = settings.themeMode) {
-                GroveRoot(app = app, openToday = intent.getBooleanExtra(GroveNotifications.EXTRA_OPEN_TODAY, false))
+                GroveRoot(
+                    app = app,
+                    openToday = intent.getBooleanExtra(GroveNotifications.EXTRA_OPEN_TODAY, false),
+                    openPlantsRequests = openPlantsRequests.intValue,
+                )
             }
         }
     }
@@ -80,7 +86,13 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         handleWaterIntent(intent)
+        if (intent.getBooleanExtra(GroveNotifications.EXTRA_OPEN_PLANTS, false)) {
+            openPlantsRequests.intValue += 1
+        }
     }
+
+    /** Incremented each time a notification asks to open My Plants. */
+    private val openPlantsRequests = androidx.compose.runtime.mutableIntStateOf(0)
 
     private fun handleWaterIntent(intent: Intent?) {
         val plantId = intent?.getLongExtra(GroveNotifications.EXTRA_WATER_PLANT_ID, -1L) ?: -1L
@@ -94,7 +106,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun GroveRoot(app: GroveApp, openToday: Boolean) {
+private fun GroveRoot(app: GroveApp, openToday: Boolean, openPlantsRequests: Int = 0) {
     val navController = rememberNavController()
     val factory = GroveViewModelFactory(app.container)
     val backStack by navController.currentBackStackEntryAsState()
@@ -111,6 +123,15 @@ private fun GroveRoot(app: GroveApp, openToday: Boolean) {
         }
         if (openToday) {
             navController.navigate("today")
+        }
+    }
+
+    LaunchedEffect(openPlantsRequests) {
+        if (openPlantsRequests > 0) {
+            navController.navigate("plants") {
+                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                launchSingleTop = true
+            }
         }
     }
 
@@ -195,6 +216,7 @@ private fun GroveRoot(app: GroveApp, openToday: Boolean) {
                     vm,
                     onOpenChangelog = { navController.navigate("changelog") },
                     onOpenPestGuide = { navController.navigate("pests") },
+                    onOpenImageCredits = { navController.navigate("pest-credits") },
                 )
             }
             composable("changelog") {
@@ -209,6 +231,17 @@ private fun GroveRoot(app: GroveApp, openToday: Boolean) {
                 val guides = remember(app) { app.container.pestGuideCatalog.all() }
                 PestGuideScreen(
                     guides = guides,
+                    images = app.container.pestImageCatalog,
+                    onBack = { navController.popBackStack() },
+                    onOpenCredits = { navController.navigate("pest-credits") },
+                )
+            }
+            composable("pest-credits") {
+                val guides = remember(app) { app.container.pestGuideCatalog.all() }
+                val credits = remember(app) { app.container.pestImageCatalog.creditsFor(guides.map { it.id }) }
+                ImageCreditsScreen(
+                    guides = guides,
+                    credits = credits,
                     onBack = { navController.popBackStack() },
                 )
             }

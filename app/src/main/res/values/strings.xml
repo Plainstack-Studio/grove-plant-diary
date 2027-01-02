@@ -5,4 +5,6 @@
     <string name="channel_morning_desc">Daily watering, repotting, and cold-weather checklist</string>
     <string name="channel_cold">Cold-weather alerts</string>
     <string name="channel_cold_desc">Evening warnings when tender plants need to come inside</string>
+    <string name="channel_watering_reminder">Daily watering reminder</string>
+    <string name="channel_watering_reminder_desc">Daily list of plants that need water</string>
 </resources>

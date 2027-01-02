@@ -15,6 +15,9 @@ object GroveNotifications {
     const val CHANNEL_MORNING = "morning_checklist"
     const val CHANNEL_COLD = "cold_alerts"
     const val EXTRA_OPEN_TODAY = "open_today"
+    const val EXTRA_OPEN_PLANTS = "open_plants"
+    const val CHANNEL_WATERING_REMINDER = "daily_watering_reminder"
+    const val ID_WATERING_REMINDER = 3
     const val EXTRA_WATER_PLANT_ID = "water_plant_id"
     const val ACTION_WATER = "com.grove.plantcare.ACTION_WATER"
 
@@ -38,6 +41,46 @@ object GroveNotifications {
                 description = context.getString(R.string.channel_cold_desc)
             },
         )
+        manager.createNotificationChannel(
+            NotificationChannel(
+                CHANNEL_WATERING_REMINDER,
+                context.getString(R.string.channel_watering_reminder),
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ).apply {
+                description = context.getString(R.string.channel_watering_reminder_desc)
+            },
+        )
+    }
+
+    /** Daily watering reminder. Does nothing when [plantNames] is empty. */
+    fun showWateringReminder(context: Context, plantNames: List<String>) {
+        if (plantNames.isEmpty()) return
+        ensureChannels(context)
+        val open = PendingIntent.getActivity(
+            context,
+            102,
+            Intent(context, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                putExtra(EXTRA_OPEN_PLANTS, true)
+            },
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val count = plantNames.size
+        val title = if (count == 1) "1 plant needs water today" else "$count plants need water today"
+        val body = plantNames.joinToString(", ")
+        val style = NotificationCompat.InboxStyle().setSummaryText(title)
+        plantNames.forEach { style.addLine(it) }
+        val notification = NotificationCompat.Builder(context, CHANNEL_WATERING_REMINDER)
+            .setSmallIcon(R.drawable.ic_stat_leaf)
+            .setContentTitle(title)
+            .setContentText(body)
+            .setStyle(style)
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .build()
+        notifySafe(context, ID_WATERING_REMINDER, notification)
     }
 
     fun showMorningChecklist(context: Context, checklist: TodayChecklist, overnightLowF: Double?, locationName: String) {
