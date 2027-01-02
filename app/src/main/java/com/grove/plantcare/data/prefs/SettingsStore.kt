@@ -33,9 +33,11 @@ data class AppSettings(
     val cachedOvernightLowF: Double? = null,
     val cachedForecastDate: String? = null,
     val cachedForecastFetchedAtMillis: Long? = null,
-    val wateringReminderEnabled: Boolean = false,
+    val wateringReminderEnabled: Boolean = true,
     val wateringReminderHour: Int = 9,
     val wateringReminderMinute: Int = 0,
+    val wateringReminderBlockedByPermission: Boolean = false,
+    val notificationPromptDone: Boolean = false,
 ) {
     val hasLocation: Boolean
         get() = latitude != null && longitude != null
@@ -74,6 +76,8 @@ class SettingsStore(private val context: Context) {
     private val wateringReminderEnabledKey = booleanPreferencesKey("watering_reminder_enabled")
     private val wateringReminderHourKey = intPreferencesKey("watering_reminder_hour")
     private val wateringReminderMinuteKey = intPreferencesKey("watering_reminder_minute")
+    private val wateringReminderBlockedKey = booleanPreferencesKey("watering_reminder_blocked")
+    private val notificationPromptDoneKey = booleanPreferencesKey("notification_prompt_done")
 
     private val secretPrefs: SharedPreferences by lazy { createSecretPrefs(context) }
 
@@ -93,9 +97,11 @@ class SettingsStore(private val context: Context) {
             cachedOvernightLowF = prefs[cachedLowKey],
             cachedForecastDate = prefs[cachedDateKey],
             cachedForecastFetchedAtMillis = prefs[cachedFetchedKey]?.toLongOrNull(),
-            wateringReminderEnabled = prefs[wateringReminderEnabledKey] ?: false,
+            wateringReminderEnabled = prefs[wateringReminderEnabledKey] ?: true,
             wateringReminderHour = prefs[wateringReminderHourKey] ?: 9,
             wateringReminderMinute = prefs[wateringReminderMinuteKey] ?: 0,
+            wateringReminderBlockedByPermission = prefs[wateringReminderBlockedKey] ?: false,
+            notificationPromptDone = prefs[notificationPromptDoneKey] ?: false,
         )
     }
 
@@ -119,7 +125,21 @@ class SettingsStore(private val context: Context) {
     }
 
     suspend fun setWateringReminderEnabled(enabled: Boolean) {
-        context.settingsDataStore.edit { it[wateringReminderEnabledKey] = enabled }
+        context.settingsDataStore.edit {
+            it[wateringReminderEnabledKey] = enabled
+            it[wateringReminderBlockedKey] = false
+        }
+    }
+
+    suspend fun setWateringReminderState(enabled: Boolean, blockedByPermission: Boolean) {
+        context.settingsDataStore.edit {
+            it[wateringReminderEnabledKey] = enabled
+            it[wateringReminderBlockedKey] = blockedByPermission
+        }
+    }
+
+    suspend fun markNotificationPromptDone() {
+        context.settingsDataStore.edit { it[notificationPromptDoneKey] = true }
     }
 
     suspend fun setWateringReminderTime(hour: Int, minute: Int) {
@@ -150,6 +170,10 @@ class SettingsStore(private val context: Context) {
             it[eveningEnabledKey] = settings.eveningColdAlertsEnabled
             it[eveningHourKey] = settings.eveningHour.coerceIn(0, 23)
             it[eveningMinuteKey] = settings.eveningMinute.coerceIn(0, 59)
+            it[wateringReminderEnabledKey] = settings.wateringReminderEnabled
+            it[wateringReminderHourKey] = settings.wateringReminderHour.coerceIn(0, 23)
+            it[wateringReminderMinuteKey] = settings.wateringReminderMinute.coerceIn(0, 59)
+            it[wateringReminderBlockedKey] = settings.wateringReminderBlockedByPermission
             val lat = settings.latitude
             val lon = settings.longitude
             if (lat != null && lon != null) {

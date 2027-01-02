@@ -17,12 +17,7 @@ class BootReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val settings = app.container.settingsStore.settings.first()
-                WateringReminderScheduler.sync(
-                    context = app,
-                    enabled = settings.wateringReminderEnabled,
-                    hour = settings.wateringReminderHour,
-                    minute = settings.wateringReminderMinute,
-                )
+                WateringReminderController.refresh(app)
                 ReminderScheduler.scheduleAll(
                     context = app,
                     morningHour = settings.morningHour,

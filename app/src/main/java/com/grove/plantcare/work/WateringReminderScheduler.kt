@@ -17,7 +17,7 @@ object WateringReminderScheduler {
      * time zone change, settings change) re-anchors the reminder to local time.
      */
     fun sync(context: Context, enabled: Boolean, hour: Int, minute: Int) {
-        if (enabled) scheduleNext(context, hour, minute) else cancel(context)
+        if (enabled && WateringReminderController.notificationsAllowed(context)) scheduleNext(context, hour, minute) else cancel(context)
     }
 
     fun scheduleNext(context: Context, hour: Int, minute: Int, afterRun: Boolean = false) {
@@ -26,6 +26,10 @@ object WateringReminderScheduler {
             DailyReminderTime.delayAfterRun(now, hour, minute)
         } else {
             DailyReminderTime.delayUntilNext(now, hour, minute)
+        }
+        if (!WateringReminderController.notificationsAllowed(context)) {
+            cancel(context)
+            return
         }
         val request = OneTimeWorkRequestBuilder<WateringReminderWorker>()
             .setInitialDelay(delay.toMillis(), TimeUnit.MILLISECONDS)

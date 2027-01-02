@@ -35,7 +35,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -91,7 +90,7 @@ fun SettingsScreen(
             viewModel.setWateringReminderEnabled(true)
         } else {
             reminderPermissionDenied = true
-            viewModel.setWateringReminderEnabled(false)
+            viewModel.setWateringReminderBlocked()
         }
     }
 
@@ -104,36 +103,27 @@ fun SettingsScreen(
         } else {
             // Notifications were turned off for the app in system settings.
             reminderPermissionDenied = true
+            viewModel.setWateringReminderBlocked()
         }
     }
 
-    // If notifications are turned off later, switch the reminder off so the toggle stays truthful.
-    DisposableEffect(lifecycleOwner, settings.wateringReminderEnabled) {
+    DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME && settings.wateringReminderEnabled && !notificationsAllowed()) {
-                viewModel.setWateringReminderEnabled(false)
-                reminderPermissionDenied = true
+            if (event == Lifecycle.Event.ON_RESUME) {
+                if (notificationsAllowed()) reminderPermissionDenied = false
+                viewModel.refreshWateringReminder()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    val permissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission(),
-    ) { }
     val exportBackupLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/zip"),
     ) { uri -> if (uri != null) viewModel.exportBackup(uri) }
     val importBackupLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument(),
     ) { uri -> if (uri != null) viewModel.requestImport(uri) }
-
-    LaunchedEffect(Unit) {
-        if (Build.VERSION.SDK_INT >= 33) {
-            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
-    }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -377,7 +367,7 @@ fun SettingsScreen(
                         )
                     }
                     Switch(
-                        checked = settings.wateringReminderEnabled,
+                        checked = settings.wateringReminderEnabled && notificationsAllowed(),
                         onCheckedChange = { checked ->
                             if (checked) {
                                 enableWateringReminder()
@@ -388,7 +378,7 @@ fun SettingsScreen(
                         },
                     )
                 }
-                if (reminderPermissionDenied) {
+                if (reminderPermissionDenied || settings.wateringReminderBlockedByPermission) {
                     Spacer(Modifier.height(8.dp))
                     Text(
                         "Notifications are turned off for Grove - Plant Diary, so the watering reminder stays off. Allow notifications to turn it on.",
@@ -428,7 +418,7 @@ fun SettingsScreen(
                     },
                 ) { Text("Save reminder time") }
                 Text(
-                    "Defaults to 09:00 local time. The reminder may arrive a few minutes after the set time.",
+                    "On by default at 9 AM local time. The reminder may arrive a few minutes after the set time.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

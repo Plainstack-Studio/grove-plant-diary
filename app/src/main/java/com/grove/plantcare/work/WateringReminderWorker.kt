@@ -26,6 +26,11 @@ class WateringReminderWorker(
         val app = applicationContext as GroveApp
         return try {
             val settings = app.container.settingsStore.settings.first()
+            if (!WateringReminderController.notificationsAllowed(applicationContext)) {
+                WateringReminderController.refresh(applicationContext, onlyIfChanged = true)
+                WateringReminderScheduler.cancel(applicationContext)
+                return Result.success()
+            }
             if (!settings.wateringReminderEnabled) return Result.success()
             val plants = app.container.plantRepository.getAllPlants()
             val due = WaterDuePlants.from(plants, LocalDate.now().toEpochDay())

@@ -138,7 +138,14 @@ class BackupRepository(
                 ),
             )
         }
-        settingsStore.restoreSettings(backup.settings.toAppSettings())
+        val currentSettings = settingsStore.settings.first()
+        settingsStore.restoreSettings(
+            backup.settings.toAppSettings(
+                current = currentSettings,
+                notificationsAllowed = com.grove.plantcare.work.WateringReminderController.notificationsAllowed(context),
+            ),
+        )
+        com.grove.plantcare.work.WateringReminderController.refresh(context)
         settingsStore.setPlantNetApiKey(backup.plantNetApiKey)
         tempDir.deleteRecursively()
     }

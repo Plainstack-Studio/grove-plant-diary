@@ -5,6 +5,7 @@ import com.grove.plantcare.data.local.PlantPhotoEntity
 import com.grove.plantcare.data.local.WateringEventEntity
 import com.grove.plantcare.data.prefs.AppSettings
 import com.grove.plantcare.data.prefs.ThemeMode
+import com.grove.plantcare.domain.reminder.WateringReminderPolicy
 
 data class GroveBackup(
     val formatVersion: Int = 1,
@@ -30,9 +31,25 @@ data class BackupSettings(
     val cachedOvernightLowF: Double? = null,
     val cachedForecastDate: String? = null,
     val cachedForecastFetchedAtMillis: Long? = null,
+    // Nullable so backups from before v1.3.0 can be told apart from explicit values.
+    val wateringReminderEnabled: Boolean? = null,
+    val wateringReminderHour: Int? = null,
+    val wateringReminderMinute: Int? = null,
 ) {
-    fun toAppSettings(): AppSettings {
+    fun toAppSettings(): AppSettings = toAppSettings(current = null, notificationsAllowed = true)
+
+    /**
+     * Restores settings for this device. Older backups without reminder settings
+     * keep the reminder settings already on this device. A reminder restored as
+     * on stays off when notifications are not allowed.
+     */
+    fun toAppSettings(current: AppSettings?, notificationsAllowed: Boolean): AppSettings {
         val coordsComplete = latitude != null && longitude != null
+        val reminder = WateringReminderPolicy.reconcile(
+            enabled = wateringReminderEnabled ?: current?.wateringReminderEnabled ?: true,
+            blockedByPermission = wateringReminderEnabled == null && (current?.wateringReminderBlockedByPermission ?: false),
+            notificationsAllowed = notificationsAllowed,
+        )
         return AppSettings(
             themeMode = runCatching { ThemeMode.valueOf(themeMode) }.getOrDefault(ThemeMode.SYSTEM),
             morningHour = morningHour,
@@ -47,6 +64,11 @@ data class BackupSettings(
             cachedOvernightLowF = cachedOvernightLowF,
             cachedForecastDate = cachedForecastDate,
             cachedForecastFetchedAtMillis = cachedForecastFetchedAtMillis,
+            wateringReminderEnabled = reminder.enabled,
+            wateringReminderHour = (wateringReminderHour ?: current?.wateringReminderHour ?: 9).coerceIn(0, 23),
+            wateringReminderMinute = (wateringReminderMinute ?: current?.wateringReminderMinute ?: 0).coerceIn(0, 59),
+            wateringReminderBlockedByPermission = reminder.blockedByPermission,
+            notificationPromptDone = current?.notificationPromptDone ?: false,
         )
     }
 
@@ -65,6 +87,9 @@ data class BackupSettings(
             cachedOvernightLowF = settings.cachedOvernightLowF,
             cachedForecastDate = settings.cachedForecastDate,
             cachedForecastFetchedAtMillis = settings.cachedForecastFetchedAtMillis,
+            wateringReminderEnabled = settings.wateringReminderEnabled || settings.wateringReminderBlockedByPermission,
+            wateringReminderHour = settings.wateringReminderHour,
+            wateringReminderMinute = settings.wateringReminderMinute,
         )
     }
 }

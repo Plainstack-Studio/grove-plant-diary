@@ -4,8 +4,9 @@
     "date": "2027-01-01",
     "highlights": [
       "Pest pictures: each pest in the offline Pest Guide now shows a reference picture, with a photo credit under it. Tap the credit to open the source, and see Image credits from the Pest Guide or Settings for every picture's title, author, source, and license.",
-      "Daily watering reminder: an optional notification lists every plant that needs water that day, at a time you choose in Settings (9:00 AM by default). Nothing is sent on days when no plant is due, and tapping it opens My Plants.",
-      "My Plants: the search bar and filter chips scroll away as you scroll down the list, so the plant list fills the screen, and they come back when you scroll up."
+      "Daily watering reminder: on by default at 9 AM, change it in Settings. It lists every plant that needs water that day. Nothing is sent on days when no plant is due, and tapping it opens My Plants.",
+      "My Plants: the search bar and filter chips scroll away as you scroll down the list, so the plant list fills the screen, and they come back when you scroll up.",
+      "Backups include the daily watering reminder switch and time, and restoring a backup reschedules the reminder when notifications are allowed."
     ]
   },
   {

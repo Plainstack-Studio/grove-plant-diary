@@ -11,6 +11,7 @@ import com.grove.plantcare.data.update.UpdateCheckResult
 import com.grove.plantcare.di.AppContainer
 import com.grove.plantcare.domain.cold.UsdaZone
 import com.grove.plantcare.work.ReminderScheduler
+import com.grove.plantcare.work.WateringReminderController
 import com.grove.plantcare.work.WateringReminderScheduler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -108,14 +109,19 @@ class SettingsViewModel(
     /** Turns the daily watering reminder on or off and schedules or cancels it. */
     fun setWateringReminderEnabled(enabled: Boolean) {
         viewModelScope.launch {
-            container.settingsStore.setWateringReminderEnabled(enabled)
-            val current = container.settingsStore.settings.first()
-            WateringReminderScheduler.sync(
-                context = container.appContext,
-                enabled = enabled,
-                hour = current.wateringReminderHour,
-                minute = current.wateringReminderMinute,
-            )
+            WateringReminderController.setEnabled(container.appContext, enabled)
+        }
+    }
+
+    fun setWateringReminderBlocked() {
+        viewModelScope.launch {
+            WateringReminderController.setEnabled(container.appContext, true)
+        }
+    }
+
+    fun refreshWateringReminder() {
+        viewModelScope.launch {
+            WateringReminderController.refresh(container.appContext, onlyIfChanged = true)
         }
     }
 
@@ -224,6 +230,11 @@ class SettingsViewModel(
                         message = "Backup restored.",
                     )
                     val restored = container.settingsStore.settings.first()
+                    if (restored.wateringReminderBlockedByPermission) {
+                        _ui.value = _ui.value.copy(
+                            message = "Backup restored. The daily watering reminder is off because notifications are not allowed.",
+                        )
+                    }
                     ReminderScheduler.scheduleAll(
                         context = container.appContext,
                         morningHour = restored.morningHour,

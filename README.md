@@ -18,7 +18,7 @@ Android 8.0 (API 26) or newer is required.
 3. Copy the APK to your phone, open it, and allow the install if Android asks.
 4. Launch **Grove - Plant Diary**.
 
-On Android 13+, allow notifications when prompted so the morning checklist and cold alerts can appear.
+On Android 13+, allow notifications when prompted so the daily watering reminder, morning checklist, and cold alerts can appear.
 
 Current app version: **1.3.0** (`versionCode` 5).
 
@@ -75,7 +75,7 @@ Until both a location and a zone are saved, Grove skips cold-weather lookups and
 - Browse the offline **Pest Guide** for common plant pests, symptoms, treatments, and prevention
 - See offline, plant-specific propagation instructions on each plant's detail screen
 - See a reference picture for each pest in the offline Pest Guide, with photo credits
-- Turn on a daily watering reminder at a chosen time that lists every plant needing water that day
+- Get a daily watering reminder, on by default at 9 AM (change it in Settings), that lists every plant needing water that day
 - Scroll the My Plants list with the search bar and filter chips moving out of the way, and back when scrolling up
 
 The PDF export is a personal photo, name, and species showcase. The app has no marketplace, share-to-sell, or listing features.
@@ -83,7 +83,7 @@ The PDF export is a personal photo, name, and species showcase. The app has no m
 ## Version 1.3
 
 - **Pest pictures:** each entry in the offline **Pest Guide** shows a reference picture when expanded, with a short photo credit underneath. **Image credits**, linked from the Pest Guide and from Settings, lists each picture's title, author, source page, and license.
-- **Daily watering reminder:** Settings has a **Daily watering reminder** switch, off by default, and a time that defaults to 09:00. When it is on, one notification a day lists every plant that needs water that day. Nothing is sent when no plant is due, and tapping the notification opens My Plants.
+- **Daily watering reminder:** On by default at 9 AM, change it in Settings. Settings has a **Daily watering reminder** switch and time. When it is on, one notification a day lists every plant that needs water that day. Nothing is sent when no plant is due, and tapping the notification opens My Plants.
 - **My Plants:** the search bar and filter chips scroll away with the plant list and come back when you scroll up.
 
 Pest Guide pictures are third-party photos, each under its own license. See [CREDITS.md](CREDITS.md).
