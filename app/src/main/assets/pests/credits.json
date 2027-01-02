@@ -1,0 +1,92 @@
+[
+  {
+    "id": "spider-mites",
+    "title": "File:Tetranychus urticae with silk threads.jpg",
+    "author": "Gilles San Martin",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tetranychus_urticae_with_silk_threads.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modified": true
+  },
+  {
+    "id": "fungus-gnats",
+    "title": "File:Scatopsciara sp.jpg",
+    "author": "Mike Palmer",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Scatopsciara_sp.jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "modified": true
+  },
+  {
+    "id": "mealybugs",
+    "title": "File:CSIRO ScienceImage 3590 Mealy Bugs.jpg",
+    "author": "Carl Davies, CSIRO",
+    "source_url": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_3590_Mealy_Bugs.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "modified": true
+  },
+  {
+    "id": "aphids",
+    "title": "File:Aphid sp. on rose shoot - Flickr - S. Rae.jpg",
+    "author": "S. Rae from Scotland, UK",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Aphid_sp._on_rose_shoot_-_Flickr_-_S._Rae.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "modified": true
+  },
+  {
+    "id": "scale-insects",
+    "title": "File:Chrysomphalus pinnulifer - inat 126832111.jpg",
+    "author": "Stephen Thorpe",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chrysomphalus_pinnulifer_-_inat_126832111.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "modified": true
+  },
+  {
+    "id": "whiteflies",
+    "title": "File:Aleyrodidae P1560540a.jpg",
+    "author": "Robert Webster / xpda.com",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Aleyrodidae_P1560540a.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modified": true
+  },
+  {
+    "id": "thrips",
+    "title": "File:Frankliniella occidentalis 5364132-LGPT.jpg",
+    "author": "Frank Peairs, Colorado State University, Bugwood.org",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Frankliniella_occidentalis_5364132-LGPT.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "modified": true
+  },
+  {
+    "id": "slugs-and-snails",
+    "title": "File:01a-garden-snail.JPG",
+    "author": "Fdb",
+    "source_url": "https://commons.wikimedia.org/wiki/File:01a-garden-snail.JPG",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/Template:PD-self",
+    "modified": true
+  },
+  {
+    "id": "root-rot",
+    "title": "File:Root rot in cicer arietinum (hydro-grown).jpg",
+    "author": "Bjornwireen",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Root_rot_in_cicer_arietinum_(hydro-grown).jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modified": true
+  },
+  {
+    "id": "caterpillars",
+    "title": "File:Pieris rapae caterpillar 1.jpg",
+    "author": "Sam Fraser-Smith",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pieris_rapae_caterpillar_1.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "modified": true
+  }
+]

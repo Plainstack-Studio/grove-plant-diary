@@ -1,7 +1,9 @@
 package com.grove.plantcare.ui.settings
 
 import android.Manifest
+import android.content.Intent
 import android.os.Build
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -32,12 +34,18 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.core.app.NotificationManagerCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -54,6 +62,7 @@ fun SettingsScreen(
     viewModel: SettingsViewModel,
     onOpenChangelog: () -> Unit,
     onOpenPestGuide: () -> Unit,
+    onOpenImageCredits: () -> Unit,
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val ui by viewModel.ui.collectAsStateWithLifecycle()
@@ -63,22 +72,58 @@ fun SettingsScreen(
     var hourText by remember(settings.morningHour, settings.morningMinute) {
         mutableStateOf("%02d:%02d".format(settings.morningHour, settings.morningMinute))
     }
+    var reminderTimeText by remember(settings.wateringReminderHour, settings.wateringReminderMinute) {
+        mutableStateOf("%02d:%02d".format(settings.wateringReminderHour, settings.wateringReminderMinute))
+    }
+    var reminderTimeError by rememberSaveable { mutableStateOf<String?>(null) }
+    var reminderPermissionDenied by rememberSaveable { mutableStateOf(false) }
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
 
-    val permissionLauncher = rememberLauncherForActivityResult(
+    fun notificationsAllowed(): Boolean = NotificationManagerCompat.from(context).areNotificationsEnabled()
+
+    val reminderPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
-    ) { }
+    ) { granted ->
+        if (granted && notificationsAllowed()) {
+            reminderPermissionDenied = false
+            viewModel.setWateringReminderEnabled(true)
+        } else {
+            reminderPermissionDenied = true
+            viewModel.setWateringReminderBlocked()
+        }
+    }
+
+    fun enableWateringReminder() {
+        if (notificationsAllowed()) {
+            reminderPermissionDenied = false
+            viewModel.setWateringReminderEnabled(true)
+        } else if (Build.VERSION.SDK_INT >= 33) {
+            reminderPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            // Notifications were turned off for the app in system settings.
+            reminderPermissionDenied = true
+            viewModel.setWateringReminderBlocked()
+        }
+    }
+
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                if (notificationsAllowed()) reminderPermissionDenied = false
+                viewModel.refreshWateringReminder()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
     val exportBackupLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/zip"),
     ) { uri -> if (uri != null) viewModel.exportBackup(uri) }
     val importBackupLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument(),
     ) { uri -> if (uri != null) viewModel.requestImport(uri) }
-
-    LaunchedEffect(Unit) {
-        if (Build.VERSION.SDK_INT >= 33) {
-            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
-    }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -146,8 +191,13 @@ fun SettingsScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.height(10.dp))
-                OutlinedButton(onClick = onOpenPestGuide) {
-                    Text("Open Pest Guide")
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = onOpenPestGuide) {
+                        Text("Open Pest Guide")
+                    }
+                    OutlinedButton(onClick = onOpenImageCredits) {
+                        Text("Image credits")
+                    }
                 }
             }
         }
@@ -307,6 +357,76 @@ fun SettingsScreen(
 
         item {
             GroveCard {
+                SectionLabel("Daily watering reminder")
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Remind me which plants need water", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            "One notification a day listing every plant that needs water. Nothing is sent on days when no plant is due.",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = settings.wateringReminderEnabled && notificationsAllowed(),
+                        onCheckedChange = { checked ->
+                            if (checked) {
+                                enableWateringReminder()
+                            } else {
+                                reminderPermissionDenied = false
+                                viewModel.setWateringReminderEnabled(false)
+                            }
+                        },
+                    )
+                }
+                if (reminderPermissionDenied || settings.wateringReminderBlockedByPermission) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        "Notifications are turned off for Grove - Plant Diary, so the watering reminder stays off. Allow notifications to turn it on.",
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                    TextButton(
+                        onClick = {
+                            val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                            runCatching { context.startActivity(intent) }
+                        },
+                    ) { Text("Open notification settings") }
+                }
+                Spacer(Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = reminderTimeText,
+                    onValueChange = {
+                        reminderTimeText = it
+                        reminderTimeError = null
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Time (HH:MM, 24-hour)") },
+                    singleLine = true,
+                    isError = reminderTimeError != null,
+                    supportingText = reminderTimeError?.let { error -> { Text(error) } },
+                )
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton(
+                    onClick = {
+                        val parsed = parseReminderTime(reminderTimeText)
+                        if (parsed == null) {
+                            reminderTimeError = "Enter a time as HH:MM, for example 09:00."
+                        } else {
+                            reminderTimeError = null
+                            viewModel.setWateringReminderTime(parsed.first, parsed.second)
+                        }
+                    },
+                ) { Text("Save reminder time") }
+                Text(
+                    "On by default at 9 AM local time. The reminder may arrive a few minutes after the set time.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+
+        item {
+            GroveCard {
                 SectionLabel("Morning checklist")
                 Text("Daily notification defaults to 7:30 AM local time.")
                 Spacer(Modifier.height(8.dp))
@@ -387,4 +507,13 @@ fun SettingsScreen(
             dismissButton = { TextButton(onClick = viewModel::dismissUpdate) { Text("Later") } },
         )
     }
+}
+
+/** Parses "H:MM" or "HH:MM" in 24-hour time. Returns null when invalid. */
+internal fun parseReminderTime(text: String): Pair<Int, Int>? {
+    val match = Regex("^\\s*(\\d{1,2}):(\\d{2})\\s*$").find(text) ?: return null
+    val hour = match.groupValues[1].toInt()
+    val minute = match.groupValues[2].toInt()
+    if (hour !in 0..23 || minute !in 0..59) return null
+    return hour to minute
 }

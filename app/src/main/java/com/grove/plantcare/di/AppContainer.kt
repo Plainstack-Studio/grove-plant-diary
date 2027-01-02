@@ -9,6 +9,7 @@ import com.grove.plantcare.data.export.ShowcasePdfExporter
 import com.grove.plantcare.data.local.GroveDatabase
 import com.grove.plantcare.data.media.ImageStore
 import com.grove.plantcare.data.pests.PestGuideCatalog
+import com.grove.plantcare.data.pests.PestImageCatalog
 import com.grove.plantcare.data.prefs.SettingsStore
 import com.grove.plantcare.data.propagation.PropagationCatalog
 import com.grove.plantcare.data.repo.IdentificationRepository
@@ -24,6 +25,7 @@ class AppContainer(context: Context) {
     val catalog = CareGuideCatalog(appContext)
     val changelogCatalog = ChangelogCatalog(appContext)
     val pestGuideCatalog = PestGuideCatalog(appContext)
+    val pestImageCatalog = PestImageCatalog(appContext)
     val propagationCatalog = PropagationCatalog(appContext)
     val alerts = ApiAlertCenter()
     val plantRepository = PlantRepository(database.plantDao(), imageStore)

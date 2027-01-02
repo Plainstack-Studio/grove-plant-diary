@@ -24,6 +24,15 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.grove.plantcare.work.WateringReminderController
+import kotlinx.coroutines.flow.first
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -52,6 +61,7 @@ import com.grove.plantcare.ui.identify.IdentifyPlantViewModel
 import com.grove.plantcare.ui.plants.PlantsScreen
 import com.grove.plantcare.ui.plants.PlantsViewModel
 import com.grove.plantcare.ui.changelog.ChangelogScreen
+import com.grove.plantcare.ui.pests.ImageCreditsScreen
 import com.grove.plantcare.ui.pests.PestGuideScreen
 import com.grove.plantcare.ui.settings.SettingsScreen
 import com.grove.plantcare.ui.settings.SettingsViewModel
@@ -68,10 +78,15 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         val app = application as GroveApp
         handleWaterIntent(intent)
+        openPlantsRequests.intValue += if (intent.getBooleanExtra(GroveNotifications.EXTRA_OPEN_PLANTS, false)) 1 else 0
         setContent {
             val settings by app.container.settingsStore.settings.collectAsStateWithLifecycle(AppSettings())
             GroveTheme(themeMode = settings.themeMode) {
-                GroveRoot(app = app, openToday = intent.getBooleanExtra(GroveNotifications.EXTRA_OPEN_TODAY, false))
+                GroveRoot(
+                    app = app,
+                    openToday = intent.getBooleanExtra(GroveNotifications.EXTRA_OPEN_TODAY, false),
+                    openPlantsRequests = openPlantsRequests.intValue,
+                )
             }
         }
     }
@@ -80,7 +95,13 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         handleWaterIntent(intent)
+        if (intent.getBooleanExtra(GroveNotifications.EXTRA_OPEN_PLANTS, false)) {
+            openPlantsRequests.intValue += 1
+        }
     }
+
+    /** Incremented each time a notification asks to open My Plants. */
+    private val openPlantsRequests = androidx.compose.runtime.mutableIntStateOf(0)
 
     private fun handleWaterIntent(intent: Intent?) {
         val plantId = intent?.getLongExtra(GroveNotifications.EXTRA_WATER_PLANT_ID, -1L) ?: -1L
@@ -94,23 +115,95 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun GroveRoot(app: GroveApp, openToday: Boolean) {
+private fun GroveRoot(app: GroveApp, openToday: Boolean, openPlantsRequests: Int = 0) {
     val navController = rememberNavController()
     val factory = GroveViewModelFactory(app.container)
     val backStack by navController.currentBackStackEntryAsState()
     val route = backStack?.destination?.route.orEmpty()
     val showChrome = route in setOf("today", "plants", "settings")
 
-    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     val alert by app.container.alerts.alert.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
+    var showNotificationRationale by rememberSaveable { mutableStateOf(false) }
+
+    // One shared notification permission request for the watering reminder,
+    // the morning checklist, and cold-weather alerts.
+    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        CoroutineScope(Dispatchers.IO).launch {
+            WateringReminderController.onPermissionResult(app)
+        }
+    }
 
     LaunchedEffect(Unit) {
-        if (Build.VERSION.SDK_INT >= 33) {
-            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        val store = app.container.settingsStore
+        val current = store.settings.first()
+        if (!current.notificationPromptDone) {
+            if (com.grove.plantcare.domain.reminder.WateringReminderPolicy.shouldAskInitialPermission(
+                    sdkInt = Build.VERSION.SDK_INT,
+                    promptDone = current.notificationPromptDone,
+                    notificationsAllowed = WateringReminderController.notificationsAllowed(app),
+                    reminderWanted = true,
+                )) {
+                showNotificationRationale = true
+            } else {
+                store.markNotificationPromptDone()
+                WateringReminderController.refresh(app, onlyIfChanged = true)
+            }
         }
         if (openToday) {
             navController.navigate("today")
+        }
+    }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                scope.launch {
+                    WateringReminderController.refresh(app, onlyIfChanged = true)
+                }
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    if (showNotificationRationale) {
+        AlertDialog(
+            onDismissRequest = { },
+            title = { Text("Allow notifications?") },
+            text = {
+                Text("Grove - Plant Diary can send a daily reminder listing the plants that need water, along with your morning checklist and cold-weather alerts. You can change the watering reminder or turn it off in Settings.")
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    showNotificationRationale = false
+                    scope.launch {
+                        app.container.settingsStore.markNotificationPromptDone()
+                        if (Build.VERSION.SDK_INT >= 33) {
+                            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        }
+                    }
+                }) { Text("Continue") }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    showNotificationRationale = false
+                    scope.launch {
+                        app.container.settingsStore.markNotificationPromptDone()
+                        WateringReminderController.refresh(app)
+                    }
+                }) { Text("Not now") }
+            },
+        )
+    }
+
+    LaunchedEffect(openPlantsRequests) {
+        if (openPlantsRequests > 0) {
+            navController.navigate("plants") {
+                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                launchSingleTop = true
+            }
         }
     }
 
@@ -195,6 +288,7 @@ private fun GroveRoot(app: GroveApp, openToday: Boolean) {
                     vm,
                     onOpenChangelog = { navController.navigate("changelog") },
                     onOpenPestGuide = { navController.navigate("pests") },
+                    onOpenImageCredits = { navController.navigate("pest-credits") },
                 )
             }
             composable("changelog") {
@@ -209,6 +303,17 @@ private fun GroveRoot(app: GroveApp, openToday: Boolean) {
                 val guides = remember(app) { app.container.pestGuideCatalog.all() }
                 PestGuideScreen(
                     guides = guides,
+                    images = app.container.pestImageCatalog,
+                    onBack = { navController.popBackStack() },
+                    onOpenCredits = { navController.navigate("pest-credits") },
+                )
+            }
+            composable("pest-credits") {
+                val guides = remember(app) { app.container.pestGuideCatalog.all() }
+                val credits = remember(app) { app.container.pestImageCatalog.creditsFor(guides.map { it.id }) }
+                ImageCreditsScreen(
+                    guides = guides,
+                    credits = credits,
                     onBack = { navController.popBackStack() },
                 )
             }
